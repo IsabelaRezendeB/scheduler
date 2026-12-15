@@ -1,0 +1,428 @@
+/* ========================================
+   PAGE LAYOUT
+======================================== */
+
+.page {
+  min-height: 100vh;
+  overflow: hidden;
+  padding-top: 82px;
+  padding-bottom: 76px;
+  background:
+    radial-gradient(ellipse at 82% 40%, rgba(100, 133, 235, 0.10), transparent 35%),
+    var(--color-bg);
+}
+
+
+/* ========================================
+   HERO
+======================================== */
+
+.hero {
+  width: min(1440px, calc(100% - clamp(36px, 8vw, 160px)));
+  min-height: clamp(480px, calc(100svh - 220px), 720px);
+  padding: clamp(36px, 6vh, 72px) 0;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.03fr) minmax(420px, 0.97fr);
+  align-items: center;
+  gap: 48px;
+}
+
+.hero__content {
+  position: relative;
+  z-index: 1;
+  max-width: 590px;
+}
+
+.hero h1 {
+  max-width: 620px;
+  font-size: clamp(3rem, 5.2vw, 4.45rem);
+  line-height: 1.08;
+  letter-spacing: -0.065em;
+  font-weight: 720;
+}
+
+.hero h1 span {
+  color: var(--color-primary);
+}
+
+.hero__description {
+  max-width: 510px;
+  margin-top: 24px;
+  color: var(--color-text-muted);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 13px;
+  margin-top: 34px;
+}
+
+
+/* ========================================
+   HERO VISUAL
+======================================== */
+
+.hero__visual {
+  min-height: 440px;
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.visual-orbit {
+  position: absolute;
+  border: 1px solid rgba(100, 133, 235, 0.13);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.visual-orbit--one {
+  width: 470px;
+  height: 470px;
+}
+
+.visual-orbit--two {
+  width: 370px;
+  height: 370px;
+  border-style: dashed;
+}
+
+.floating-pill {
+  position: absolute;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 15px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: var(--shadow-md);
+  font-size: 0.73rem;
+  font-weight: 650;
+}
+
+.floating-pill--top {
+  top: 35px;
+  right: -2px;
+}
+
+.floating-pill--bottom {
+  bottom: 34px;
+  left: -12px;
+}
+
+.floating-pill__icon {
+  color: var(--color-primary);
+}
+
+.floating-pill__check {
+  display: grid;
+  width: 18px;
+  height: 18px;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff;
+  background: var(--color-success);
+  font-size: 0.65rem;
+}
+
+
+/* ========================================
+   CALENDAR PREVIEW
+======================================== */
+
+.visual-card {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 430px);
+  padding: 27px;
+  border: 1px solid rgba(229, 231, 235, 0.9);
+  border-radius: 22px;
+  background: var(--color-surface);
+  box-shadow:
+    0 28px 70px rgba(49, 65, 112, 0.12),
+    0 4px 12px rgba(49, 65, 112, 0.04);
+  transform: rotate(-2deg);
+}
+
+.visual-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.eyebrow {
+  color: var(--color-primary);
+  font-size: 0.64rem;
+  font-weight: 750;
+  letter-spacing: 0.12em;
+}
+
+.visual-card__top h2 {
+  margin-top: 7px;
+  color: var(--color-text-heading);
+  font-size: 1.18rem;
+  letter-spacing: -0.035em;
+}
+
+.calendar-icon {
+  display: grid;
+  width: 39px;
+  height: 39px;
+  place-items: center;
+  border-radius: 12px;
+  color: var(--color-primary);
+  background: var(--color-primary-light);
+  font-size: 1.4rem;
+}
+
+.week-strip {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  margin: 25px 0 21px;
+}
+
+.week-day {
+  display: grid;
+  gap: 5px;
+  justify-items: center;
+  padding: 9px 4px;
+  border-radius: 11px;
+  color: var(--color-text-muted);
+}
+
+.week-day span {
+  font-size: 0.59rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.week-day strong {
+  color: var(--color-text-heading);
+  font-size: 0.9rem;
+}
+
+.week-day--active {
+  color: #fff;
+  background: var(--color-primary);
+  box-shadow: 0 5px 12px rgba(100, 133, 235, 0.2);
+}
+
+.week-day--active strong {
+  color: #fff;
+}
+
+.appointment-list {
+  display: grid;
+  gap: 11px;
+}
+
+.appointment {
+  display: grid;
+  grid-template-columns: 65px minmax(0, 1fr) 8px;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 13px;
+  border-radius: 12px;
+}
+
+.appointment--blue {
+  background: var(--color-primary-light);
+}
+
+.appointment--green {
+  background: var(--color-success-light);
+}
+
+.appointment__time {
+  color: var(--color-text-muted);
+  font-size: 0.68rem;
+  font-weight: 650;
+}
+
+.appointment div {
+  display: grid;
+  gap: 4px;
+}
+
+.appointment strong {
+  color: var(--color-text-heading);
+  font-size: 0.77rem;
+}
+
+.appointment div span {
+  color: var(--color-text-muted);
+  font-size: 0.68rem;
+}
+
+.appointment__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-primary);
+}
+
+.appointment--green .appointment__dot {
+  background: var(--color-success);
+}
+
+.visual-card__footer {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 20px;
+  padding-top: 17px;
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: 0.68rem;
+}
+
+.status-check {
+  display: grid;
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--color-success);
+  background: var(--color-success-light);
+  font-weight: 800;
+}
+
+
+/* ========================================
+   BENEFITS ROW
+======================================== */
+
+.trust-row {
+  width: min(1440px, calc(100% - clamp(36px, 8vw, 160px)));
+  margin: 0 auto;
+  padding: 23px 0 27px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 28px 52px;
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: 0.78rem;
+}
+
+.trust-row > div {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.trust-row__icon {
+  color: var(--color-primary);
+  font-size: 1.05rem;
+}
+
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding-top: 72px;
+  }
+
+  .hero__content {
+    max-width: 680px;
+  }
+
+  .hero__visual {
+    min-height: 420px;
+  }
+
+  .floating-pill--top {
+    right: 5%;
+  }
+
+  .floating-pill--bottom {
+    left: 5%;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero {
+    min-height: auto;
+    padding: 64px 0 48px;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.65rem, 12vw, 3.6rem);
+  }
+
+  .hero__description {
+    margin-top: 18px;
+    font-size: 0.95rem;
+  }
+
+  .hero__actions {
+    align-items: stretch;
+    flex-direction: column;
+    margin-top: 27px;
+  }
+
+  .hero__actions .button {
+    width: 100%;
+  }
+
+  .hero__visual {
+    min-height: 350px;
+    margin: 0 -8px;
+  }
+
+  .visual-orbit--one {
+    width: 340px;
+    height: 340px;
+  }
+
+  .visual-orbit--two {
+    width: 275px;
+    height: 275px;
+  }
+
+  .visual-card {
+    width: min(100%, 390px);
+    padding: 20px;
+  }
+
+  .floating-pill {
+    padding: 9px 12px;
+    font-size: 0.65rem;
+  }
+
+  .floating-pill--top {
+    top: 2px;
+    right: 0;
+  }
+
+  .floating-pill--bottom {
+    bottom: 0;
+    left: 0;
+  }
+
+  .trust-row {
+    justify-content: flex-start;
+    gap: 14px;
+    padding: 20px 0;
+  }
+
+  .trust-row > div {
+    font-size: 0.72rem;
+  }
+}

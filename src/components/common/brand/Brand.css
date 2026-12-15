@@ -1,0 +1,32 @@
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--color-text-heading);
+  font-size: 1.08rem;
+  font-weight: 750;
+  letter-spacing: -0.045em;
+}
+
+.brand > span:last-child > span {
+  color: var(--color-primary);
+}
+
+.brand__mark {
+  display: inline-flex;
+  width: 36px;
+  height: 36px;
+  color: var(--color-primary);
+}
+
+@media (max-width: 600px) {
+  .brand {
+    gap: 7px;
+    font-size: 0.95rem;
+  }
+
+  .brand__mark {
+    width: 31px;
+    height: 31px;
+  }
+}
