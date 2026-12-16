@@ -1,0 +1,47 @@
+.appointment-list__items {
+  display: grid;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.appointment-list__item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: var(--radius-md);
+  background: var(--color-success-light);
+}
+
+.appointment-list__icon {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 11px;
+  color: var(--color-success);
+  background: var(--color-surface);
+  font-size: 1.15rem;
+}
+
+.appointment-list__info {
+  flex: 1;
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.appointment-list__info strong {
+  color: var(--color-text-heading);
+  font-size: 0.9rem;
+}
+
+.appointment-list__info strong::first-letter {
+  text-transform: uppercase;
+}
+
+.appointment-list__info span {
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+}

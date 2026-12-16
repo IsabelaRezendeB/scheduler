@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from "react-router";
 import { Button } from "../../../components/ui/button/Button";
 import { Input } from "../../../components/ui/input/Input";
 import { useAuthService } from "../services/authServiceContext";
+import { saveSessionUser } from "../utils/session";
 
 export function LoginForm() {
   const authService = useAuthService();
@@ -22,9 +23,9 @@ export function LoginForm() {
     setError("");
     setIsSubmitting(true);
     try {
-      await authService.login({ email, password });
-      // TODO: keep the logged user in a session and redirect to the dashboard
-      navigate("/");
+      const user = await authService.login({ email, password });
+      saveSessionUser(user);
+      navigate("/calendar");
     } catch (loginError) {
       setError(loginError.message);
     } finally {

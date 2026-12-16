@@ -1,0 +1,67 @@
+.calendar-page {
+  min-height: 100vh;
+  /* Offset for the fixed header */
+  padding-top: 82px;
+  background:
+    radial-gradient(ellipse at 85% 10%, rgba(100, 133, 235, 0.08), transparent 40%),
+    var(--color-bg);
+}
+
+.calendar-page__greeting {
+  margin-right: 6px;
+  color: var(--color-text);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.calendar-page__content {
+  width: min(1200px, calc(100% - clamp(36px, 8vw, 160px)));
+  margin: 0 auto;
+  padding: 48px 0 64px;
+}
+
+.calendar-page__intro h1 {
+  font-size: clamp(1.9rem, 3vw, 2.4rem);
+  line-height: 1.1;
+  letter-spacing: -0.055em;
+  font-weight: 720;
+}
+
+.calendar-page__intro p {
+  margin-top: 10px;
+  color: var(--color-text-muted);
+}
+
+.calendar-page__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(320px, 1fr);
+  align-items: start;
+  gap: 24px;
+  margin-top: 32px;
+}
+
+.calendar-page__side {
+  display: grid;
+  gap: 24px;
+}
+
+@media (max-width: 900px) {
+  .calendar-page__layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .calendar-page {
+    padding-top: 70px;
+  }
+
+  .calendar-page__greeting {
+    display: none;
+  }
+
+  .calendar-page__content {
+    width: calc(100% - 32px);
+    padding-top: 32px;
+  }
+}
