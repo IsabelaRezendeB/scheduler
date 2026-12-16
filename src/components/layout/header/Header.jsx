@@ -9,10 +9,10 @@ export function Header() {
         <Brand />
         <nav className="header-actions" aria-label="Account navigation">
           <Button variant="text" href="#login">
-            Log in
+            Entre
           </Button>
           <Button variant="primary" size="small" href="#signup">
-            Sign up
+            Cadastre-se
           </Button>
         </nav>
       </div>

@@ -26,6 +26,8 @@
 .site-footer .brand__mark {
   width: 28px;
   height: 28px;
+  border-radius: 8px;
+  font-size: 17px;
 }
 
 .site-footer > span {
@@ -35,7 +37,8 @@
 
 @media (max-width: 600px) {
   .site-footer {
-    align-items: flex-start;
+    align-items: flex-end;
     flex-direction: column;
+    text-align: right;
   }
 }

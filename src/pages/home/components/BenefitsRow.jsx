@@ -1,15 +1,19 @@
+import { LuHeartHandshake, LuSmile } from "react-icons/lu";
+import { TbDental } from "react-icons/tb";
+
 const BENEFITS = [
-  { icon: "◷", text: "Convenient appointment planning" },
-  { icon: "♡", text: "Care centered around you" },
-  { icon: "⌁", text: "A clearer view of your schedule" },
+  { Icon: LuHeartHandshake, text: "Tratamento humanizado" },
+  { Icon: LuSmile, text: "Estética, funcionalidade e bem-estar" },
+  { Icon: TbDental, text: "Implantes, facetas, próteses e muito mais" },
 ];
 
 export function BenefitsRow() {
   return (
     <section className="trust-row" aria-label="Benefits">
-      {BENEFITS.map(({ icon, text }) => (
+      {BENEFITS.map(({ Icon, text }) => (
         <div key={text}>
-          <span className="trust-row__icon">{icon}</span> {text}
+          <Icon className="trust-row__icon" aria-hidden="true" />
+          {text}
         </div>
       ))}
     </section>

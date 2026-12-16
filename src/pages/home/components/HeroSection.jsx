@@ -1,26 +1,25 @@
 import { Button } from "../../../components/ui/button/Button";
 import { CalendarPreview } from "./CalendarPreview";
+import { LuCheck, LuSparkles } from "react-icons/lu";
 
 export function HeroSection() {
   return (
     <section className="hero">
       <div className="hero__content">
         <h1>
-          Healthcare scheduling, <span>at your disposal.</span>
+          Cuidados odontológicos, <span>à sua disposição.</span>
         </h1>
 
         <p className="hero__description">
-          Make time for what matters. Find a convenient appointment,
-          connect with healthcare professionals, and keep your care
-          organized in one simple place.
+          Agende suas consultas de forma prática e eficiente. Encontre horários convenientes, receba notificações e mantenha-se organizado em um só lugar.
         </p>
 
         <div className="hero__actions">
           <Button variant="primary" href="#schedule">
-            Schedule an appointment
+            Agendar uma consulta
           </Button>
           <Button variant="text" href="#contact" >
-            Contact us
+            Contate-nos
           </Button>
         </div>
       </div>
@@ -30,15 +29,17 @@ export function HeroSection() {
         <div className="visual-orbit visual-orbit--two" />
 
         <div className="floating-pill floating-pill--top">
-          <span className="floating-pill__icon">✦</span>
-          Care made simple
+          <LuSparkles className="floating-pill__icon" aria-hidden="true" />
+          Cuidado simplificado
         </div>
 
         <CalendarPreview />
 
         <div className="floating-pill floating-pill--bottom">
-          <span className="floating-pill__check">✓</span>
-          Your next visit, sorted
+          <span className="floating-pill__check" aria-hidden="true">
+            <LuCheck />
+          </span>
+          Seu próximo atendimento, agendado
         </div>
       </div>
     </section>

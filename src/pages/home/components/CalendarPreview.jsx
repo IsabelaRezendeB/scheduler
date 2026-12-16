@@ -1,14 +1,16 @@
+import { LuCalendarDays } from "react-icons/lu";
+
 const WEEK_DAYS = [
-  { day: "MON", date: "12" },
-  { day: "TUE", date: "13" },
-  { day: "WED", date: "14", active: true },
-  { day: "THU", date: "15" },
-  { day: "FRI", date: "16" },
+  { day: "SEG", date: "14" },
+  { day: "TER", date: "15" },
+  { day: "QUA", date: "16", active: true },
+  { day: "QUI", date: "17" },
+  { day: "SEX", date: "18" },
 ];
 
 const APPOINTMENTS = [
-  { time: "09:00 AM", title: "General consultation", doctor: "Dr. Olivia Bennett", color: "blue" },
-  { time: "11:30 AM", title: "Follow-up visit", doctor: "Dr. James Wilson", color: "green" },
+  { time: "09:00 AM", title: "Consulta rotineira", doctor: "Dra. Isadora", color: "blue" },
+  { time: "11:30 AM", title: "Consulta de acompanhamento", doctor: "Dr. Guilherme", color: "green" },
 ];
 
 export function CalendarPreview() {
@@ -16,10 +18,12 @@ export function CalendarPreview() {
     <div className="visual-card" aria-label="Illustration of a weekly appointment calendar">
       <div className="visual-card__top">
         <div>
-          <span className="eyebrow">YOUR WEEK, ORGANIZED</span>
-          <h2>Upcoming appointments</h2>
+          <span className="eyebrow">SEU CALENDÁRIO ORGANIZADO</span>
+          <h2>Próximas consultas</h2>
         </div>
-        <span className="calendar-icon" aria-hidden="true">▦</span>
+        <span className="calendar-icon" aria-hidden="true">
+          <LuCalendarDays />
+        </span>
       </div>
 
       <div className="week-strip" aria-hidden="true">
@@ -45,8 +49,7 @@ export function CalendarPreview() {
       </div>
 
       <div className="visual-card__footer">
-        <span className="status-check" aria-hidden="true">✓</span>
-        <span>Stay on top of your health, one visit at a time.</span>
+        <span>Mantenha sua saúde dental em dia de maneira eficiente.</span>
       </div>
     </div>
   );

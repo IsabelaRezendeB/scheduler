@@ -4,7 +4,7 @@ export function Footer() {
   return (
     <footer className="site-footer" id="contact">
       <div />
-      <span>Making healthcare easier to schedule.</span>
+      <span>Priorize o seu sorriso.</span>
     </footer>
   );
 }
