@@ -61,6 +61,12 @@
   padding-inline: 19px;
 }
 
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+  transform: none;
+}
+
 @media (max-width: 600px) {
   .button--text {
     padding-inline: 9px;
