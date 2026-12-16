@@ -3,6 +3,7 @@
  *   login({ email, password })              -> Promise<User>
  *   signup({ name, email, phone, password }) -> Promise<User>
  * Both reject with an Error whose message can be shown to the user.
+ * `demoCredentials` is mock-only: the login page shows it while there is no real backend.
  */
 
 const STORAGE_KEY = "sorriclinic:users";
@@ -10,7 +11,7 @@ const RESPONSE_DELAY_MS = 700;
 
 const DEMO_USER = {
   name: "Paciente Demo",
-  email: "demo@sorriclinic.com",
+  email: "demo@exemplo.com",
   phone: "(31) 99999-0000",
   password: "demo1234",
 };
@@ -35,6 +36,8 @@ function toPublicUser(user) {
 }
 
 export const mockAuthService = {
+  demoCredentials: { email: DEMO_USER.email, password: DEMO_USER.password },
+
   async login({ email, password }) {
     await wait(RESPONSE_DELAY_MS);
 

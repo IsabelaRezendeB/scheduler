@@ -9,6 +9,7 @@ export function LoginForm() {
   const navigate = useNavigate();
   const location = useLocation();
   const justRegistered = location.state?.registered;
+  const { demoCredentials } = authService;
 
   const [error, setError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -33,6 +34,17 @@ export function LoginForm() {
 
   return (
     <form className="auth-form" onSubmit={handleSubmit}>
+      {demoCredentials && (
+        <div className="auth-form__message auth-form__message--info">
+          <strong>Conta de demonstração</strong>
+          <span>
+            E-mail: <code>{demoCredentials.email}</code>
+          </span>
+          <span>
+            Senha: <code>{demoCredentials.password}</code>
+          </span>
+        </div>
+      )}
       {justRegistered && !error && (
         <p className="auth-form__message auth-form__message--success" role="status">
           Cadastro realizado! Entre com seu e-mail e senha.
@@ -63,7 +75,7 @@ export function LoginForm() {
         required
       />
 
-      <div className="auth-form__options">
+      {/* <div className="auth-form__options">
         <label className="auth-form__checkbox">
           <input type="checkbox" name="remember" />
           Lembrar de mim
@@ -71,7 +83,7 @@ export function LoginForm() {
         <a className="text-link auth-form__forgot" href="#forgot-password">
           Esqueceu a senha?
         </a>
-      </div>
+      </div> */}
 
       <Button type="submit" disabled={isSubmitting}>
         {isSubmitting ? "Entrando..." : "Entrar"}
