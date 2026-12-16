@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { LuCalendarCheck } from "react-icons/lu";
 import { Button } from "../../../components/ui/button/Button";
+import { getAppointmentTypeLabel } from "../utils/appointmentTypes";
 import { formatShortDate } from "../utils/dates";
 import "./AppointmentList.css";
 
@@ -34,14 +35,19 @@ export function AppointmentList({ appointments, onCancel }) {
       ) : (
         <ul className="appointment-list__items">
           {sortedAppointments.map((appointment) => (
-            <li key={appointment.id} className="appointment-list__item">
+            <li
+              key={appointment.id}
+              className={`appointment-list__item appointment-list__item--${appointment.type}`}
+            >
               <span className="appointment-list__icon" aria-hidden="true">
                 <LuCalendarCheck />
               </span>
 
               <div className="appointment-list__info">
                 <strong>{formatShortDate(appointment.date)}</strong>
-                <span>{appointment.time} · Consulta odontológica</span>
+                <span>
+                  {appointment.time} · {getAppointmentTypeLabel(appointment.type)}
+                </span>
               </div>
 
               <Button

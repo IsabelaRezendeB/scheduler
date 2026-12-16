@@ -1,17 +1,19 @@
+import { APPOINTMENT_TYPES } from "../utils/appointmentTypes";
 import { fromDateKey, isPast, isWeekend, toDateKey } from "../utils/dates";
 
 /**
  * Mock backend for appointments. A real implementation must expose the same methods:
  *   getAppointments({ email })                -> Promise<Appointment[]>
- *   getAvailableSlots({ email, date })        -> Promise<string[]>   e.g. ["08:00", "09:00"]
- *   createAppointment({ email, date, time })  -> Promise<Appointment>
+ *   getDaySlots({ email, date })              -> Promise<Slot[]>
+ *   Slot: { time: "HH:MM", available: boolean }
+ *   createAppointment({ email, date, time, type }) -> Promise<Appointment>
  *   cancelAppointment({ email, id })          -> Promise<void>
- * Appointment: { id, date: "YYYY-MM-DD", time: "HH:MM" }
+ * Appointment: { id, date: "YYYY-MM-DD", time: "HH:MM", type: "routine" | "follow-up" | "urgent" }
  */
 
 const STORAGE_KEY = "sorriclinic:appointments";
 const RESPONSE_DELAY_MS = 500;
-const OPENING_HOURS = ["08:00", "09:00", "10:00", "11:00", "13:00", "14:00", "15:00", "16:00", "17:00"];
+const OPENING_HOURS = ["08:00", "09:00", "10:00", "11:00", "13:00", "14:00", "15:00", "16:00"];
 
 function wait(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
@@ -34,7 +36,7 @@ function createFirstAppointment() {
   while (isWeekend(date)) {
     date.setDate(date.getDate() + 1);
   }
-  return { id: crypto.randomUUID(), date: toDateKey(date), time: "10:00" };
+  return { id: crypto.randomUUID(), date: toDateKey(date), time: "10:00", type: "routine" };
 }
 
 function readUserAppointments(email) {
@@ -50,11 +52,11 @@ function saveUserAppointments(email, appointments) {
   saveAll({ ...readAll(), [email]: appointments });
 }
 
-// Pretends some slots were taken by other patients (always the same for a given day)
+// Pretends most slots were taken by other patients (always the same for a given day)
 function isTakenByOthers(date, time) {
   const day = Number(date.slice(-2));
   const hour = Number(time.slice(0, 2));
-  return (day * hour) % 7 === 0;
+  return (day + hour) % 3 !== 0;
 }
 
 function isPastTime(date, time) {
@@ -62,17 +64,26 @@ function isPastTime(date, time) {
   return Number(time.slice(0, 2)) <= new Date().getHours();
 }
 
-function listAvailableSlots(email, date) {
+function listDaySlots(email, date) {
   const day = fromDateKey(date);
-  if (isPast(day) || isWeekend(day)) return [];
+  const isClosed = isPast(day) || isWeekend(day);
 
   const bookedTimes = readUserAppointments(email)
     .filter((appointment) => appointment.date === date)
     .map((appointment) => appointment.time);
 
-  return OPENING_HOURS.filter(
-    (time) => !bookedTimes.includes(time) && !isTakenByOthers(date, time) && !isPastTime(date, time)
-  );
+  return OPENING_HOURS.map((time) => ({
+    time,
+    available:
+      !isClosed &&
+      !bookedTimes.includes(time) &&
+      !isTakenByOthers(date, time) &&
+      !isPastTime(date, time),
+  }));
+}
+
+function isAvailable(email, date, time) {
+  return listDaySlots(email, date).some((slot) => slot.time === time && slot.available);
 }
 
 export const mockCalendarService = {
@@ -81,19 +92,23 @@ export const mockCalendarService = {
     return readUserAppointments(email);
   },
 
-  async getAvailableSlots({ email, date }) {
+  async getDaySlots({ email, date }) {
     await wait(RESPONSE_DELAY_MS);
-    return listAvailableSlots(email, date);
+    return listDaySlots(email, date);
   },
 
-  async createAppointment({ email, date, time }) {
+  async createAppointment({ email, date, time, type }) {
     await wait(RESPONSE_DELAY_MS);
 
-    if (!listAvailableSlots(email, date).includes(time)) {
+    if (!APPOINTMENT_TYPES.some((item) => item.value === type)) {
+      throw new Error("Escolha o tipo de consulta.");
+    }
+
+    if (!isAvailable(email, date, time)) {
       throw new Error("Este horário não está mais disponível. Escolha outro.");
     }
 
-    const appointment = { id: crypto.randomUUID(), date, time };
+    const appointment = { id: crypto.randomUUID(), date, time, type };
     saveUserAppointments(email, [...readUserAppointments(email), appointment]);
     return appointment;
   },

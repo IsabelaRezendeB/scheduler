@@ -1,6 +1,11 @@
 import { useEffect, useState } from "react";
 import { Button } from "../../../components/ui/button/Button";
 import { useCalendarService } from "../services/calendarServiceContext";
+import {
+  APPOINTMENT_TYPES,
+  DEFAULT_APPOINTMENT_TYPE,
+  getAppointmentTypeLabel,
+} from "../utils/appointmentTypes";
 import { formatLongDate } from "../utils/dates";
 import "./DaySlots.css";
 
@@ -10,13 +15,16 @@ export function DaySlots({ email, date, appointments, onBook }) {
 
   const [slots, setSlots] = useState(null);
   const [selectedTime, setSelectedTime] = useState("");
+  const [selectedType, setSelectedType] = useState(DEFAULT_APPOINTMENT_TYPE);
   const [isBooking, setIsBooking] = useState(false);
   const [message, setMessage] = useState(null);
 
-  // Reloads the free slots whenever the user's appointments change
+  const hasFreeSlots = slots?.some((slot) => slot.available);
+
+  // Reloads the slots whenever the user's appointments change
   useEffect(() => {
     let ignore = false;
-    calendarService.getAvailableSlots({ email, date }).then((result) => {
+    calendarService.getDaySlots({ email, date }).then((result) => {
       if (!ignore) setSlots(result);
     });
     return () => {
@@ -28,8 +36,11 @@ export function DaySlots({ email, date, appointments, onBook }) {
     setIsBooking(true);
     setMessage(null);
     try {
-      await onBook(selectedTime);
-      setMessage({ type: "success", text: `Consulta agendada às ${selectedTime}.` });
+      await onBook({ time: selectedTime, type: selectedType });
+      setMessage({
+        type: "success",
+        text: `Consulta (${getAppointmentTypeLabel(selectedType)}) agendada às ${selectedTime}.`,
+      });
       setSelectedTime("");
     } catch (bookingError) {
       setMessage({ type: "error", text: bookingError.message });
@@ -49,25 +60,46 @@ export function DaySlots({ email, date, appointments, onBook }) {
 
       {slots === null && <p className="panel__empty">Carregando horários...</p>}
 
-      {slots?.length === 0 && (
+      {slots && (
+        <div className="day-slots__grid">
+          {slots.map(({ time, available }) => (
+            <button
+              key={time}
+              className="day-slots__slot"
+              type="button"
+              onClick={() => setSelectedTime(time)}
+              disabled={!available}
+              aria-pressed={time === selectedTime}
+              title={available ? undefined : "Horário ocupado"}
+            >
+              {time}
+            </button>
+          ))}
+        </div>
+      )}
+
+      {slots && !hasFreeSlots && (
         <p className="panel__empty">Não há horários livres neste dia. Escolha outra data.</p>
       )}
 
-      {slots?.length > 0 && (
+      {hasFreeSlots && (
         <>
-          <div className="day-slots__grid">
-            {slots.map((time) => (
-              <button
-                key={time}
-                className="day-slots__slot"
-                type="button"
-                onClick={() => setSelectedTime(time)}
-                aria-pressed={time === selectedTime}
-              >
-                {time}
-              </button>
+
+          <fieldset className="day-slots__types">
+            <legend className="day-slots__legend">Tipo de consulta</legend>
+            {APPOINTMENT_TYPES.map(({ value, label }) => (
+              <label key={value} className="day-slots__type">
+                <input
+                  type="radio"
+                  name="appointmentType"
+                  value={value}
+                  checked={value === selectedType}
+                  onChange={() => setSelectedType(value)}
+                />
+                {label}
+              </label>
             ))}
-          </div>
+          </fieldset>
 
           <Button
             className="day-slots__confirm"

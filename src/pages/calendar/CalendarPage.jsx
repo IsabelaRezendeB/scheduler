@@ -24,11 +24,12 @@ export function CalendarPage() {
     calendarService.getAppointments({ email: user.email }).then(setAppointments);
   }, [calendarService, user.email]);
 
-  async function handleBook(time) {
+  async function handleBook({ time, type }) {
     const appointment = await calendarService.createAppointment({
       email: user.email,
       date: selectedDate,
       time,
+      type,
     });
     setAppointments((current) => [...current, appointment]);
   }
