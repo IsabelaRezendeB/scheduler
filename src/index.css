@@ -242,6 +242,17 @@ a {
   text-decoration: none;
 }
 
+.text-link {
+  color: var(--color-primary);
+  font-weight: 650;
+}
+
+.text-link:hover {
+  color: var(--color-primary-hover);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 img,
 svg {
   display: block;

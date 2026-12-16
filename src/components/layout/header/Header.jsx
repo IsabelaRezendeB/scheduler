@@ -1,20 +1,13 @@
 import { Brand } from "../../common/brand/Brand";
-import { Button } from "../../ui/button/Button";
 import "./Header.css";
 
-export function Header() {
+// Each page decides what goes on the right side: guest buttons, user menu or nothing
+export function Header({ children }) {
   return (
     <header className="site-header">
       <div className="site-header__inner">
         <Brand />
-        <nav className="header-actions" aria-label="Account navigation">
-          <Button variant="text" href="#login">
-            Entre
-          </Button>
-          <Button variant="primary" size="small" href="#signup">
-            Cadastre-se
-          </Button>
-        </nav>
+        {children && <div className="header-actions">{children}</div>}
       </div>
     </header>
   );
