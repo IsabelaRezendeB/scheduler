@@ -9,8 +9,8 @@ const WEEK_DAYS = [
 ];
 
 const APPOINTMENTS = [
-  { time: "09:00 AM", title: "Consulta rotineira", doctor: "Dra. Isadora", color: "blue" },
-  { time: "11:30 AM", title: "Consulta de acompanhamento", doctor: "Dr. Guilherme", color: "green" },
+  { time: "09:00 AM", title: "Consulta de rotina", doctor: "Dra. Isadora", color: "blue" },
+  { time: "11:30 AM", title: "Consulta de retorno", doctor: "Dr. Guilherme", color: "green" },
 ];
 
 export function CalendarPreview() {

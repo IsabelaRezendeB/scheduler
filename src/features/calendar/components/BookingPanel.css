@@ -1,0 +1,178 @@
+.booking-panel {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  height: var(--booking-panel-height, 360px);
+}
+
+.booking-panel__date {
+  margin-top: 4px;
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+
+.booking-panel__date::first-letter {
+  text-transform: uppercase;
+}
+
+.booking-panel__step {
+  margin-top: 14px;
+  color: var(--color-primary);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.booking-panel__body {
+  flex: 1;
+  overflow-y: auto;
+  margin-top: 16px;
+}
+
+.booking-panel__label {
+  display: block;
+  width: 100%;
+  margin-bottom: 12px;
+  color: var(--color-text-heading);
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+
+.booking-panel__actions {
+  display: flex;
+  gap: 10px;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-border);
+}
+
+.booking-panel__actions > :last-child {
+  margin-left: auto;
+}
+
+
+/* ========================================
+   STEP 1: APPOINTMENT TYPE
+======================================== */
+
+.booking-panel__types {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+}
+
+.booking-panel__type {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-full);
+  color: var(--color-text);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    border-color var(--transition-fast),
+    background var(--transition-fast);
+}
+
+.booking-panel__type:hover {
+  border-color: var(--color-primary);
+}
+
+.booking-panel__type:has(input:checked) {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  background: var(--color-primary-light);
+}
+
+.booking-panel__type input {
+  margin: 0;
+  accent-color: var(--color-primary);
+}
+
+
+/* ========================================
+   STEP 2: PROFESSIONAL
+======================================== */
+
+.booking-panel__select {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  color: var(--color-text-heading);
+  background: var(--color-surface);
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+
+.booking-panel__select:focus-visible {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 4px rgba(100, 133, 235, 0.15);
+}
+
+
+/* ========================================
+   STEP 3: TIME
+======================================== */
+
+.booking-panel__slots {
+  display: grid;
+  /* Always 4 columns (2 rows for 8 opening hours), so the step height is the same on any screen */
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.booking-panel__slot {
+  min-height: 42px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  color: var(--color-text-heading);
+  background: var(--color-surface);
+  font-size: 0.88rem;
+  font-weight: 650;
+  transition:
+    background var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.booking-panel__slot:hover:not(:disabled) {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.booking-panel__slot:disabled {
+  border-color: transparent;
+  color: var(--color-text-muted);
+  background: var(--color-surface-secondary);
+  text-decoration: line-through;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.booking-panel__slot[aria-pressed="true"] {
+  border-color: var(--color-primary);
+  color: var(--color-text-inverse);
+  background: var(--color-primary);
+}
+
+
+/* ========================================
+   ERROR
+======================================== */
+
+.booking-panel__error {
+  margin-bottom: 16px;
+  padding: 11px 14px;
+  border-radius: var(--radius-md);
+  color: var(--color-danger);
+  background: var(--color-danger-light);
+  font-size: 0.85rem;
+}

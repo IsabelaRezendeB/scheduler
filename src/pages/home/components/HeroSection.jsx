@@ -15,8 +15,8 @@ export function HeroSection() {
         </p>
 
         <div className="hero__actions">
-          <Button variant="primary" to="/signup">
-            Agendar uma consulta
+          <Button variant="primary" to="/login">
+            Agendar consulta
           </Button>
           <Button variant="text" href="#contact" >
             Contate-nos

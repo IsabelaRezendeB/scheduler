@@ -100,11 +100,6 @@
   font-size: 0.85rem;
 }
 
-.auth-form__message--success {
-  color: var(--color-success);
-  background: var(--color-success-light);
-}
-
 .auth-form__message--info {
   display: grid;
   gap: 6px;

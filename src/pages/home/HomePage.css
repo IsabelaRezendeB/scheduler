@@ -228,7 +228,6 @@
 
 .appointment-list {
   display: grid;
-  gap: 11px;
 }
 
 .appointment {

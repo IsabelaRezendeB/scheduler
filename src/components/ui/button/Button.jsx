@@ -4,7 +4,7 @@ import "./Button.css";
 /**
  * Renders a router <Link> with `to`, an <a> with `href`, or a <button> otherwise.
  *
- * variant: "primary" | "outline" | "text"
+ * variant: "primary" | "outline" | "text" | "danger"
  * size:    "small" (optional)
  */
 export function Button({ variant = "primary", size, to, href, className = "", ...rest }) {

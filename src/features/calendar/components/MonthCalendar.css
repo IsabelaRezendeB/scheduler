@@ -1,0 +1,156 @@
+.month-calendar {
+  display: flex;
+  flex-direction: column;
+}
+
+.month-calendar__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.month-calendar__title {
+  font-size: 1.25rem;
+  letter-spacing: -0.035em;
+}
+
+.month-calendar__title::first-letter {
+  text-transform: uppercase;
+}
+
+.month-calendar__nav {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-text-heading);
+  background: var(--color-surface);
+  font-size: 1.2rem;
+  transition:
+    border-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.month-calendar__nav:hover:not(:disabled) {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.month-calendar__nav:disabled {
+  opacity: 0.4;
+}
+
+.month-calendar__grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-template-rows: auto;
+  grid-auto-rows: minmax(40px, 1fr);
+  gap: 6px;
+  margin-top: 24px;
+}
+
+.month-calendar__weekday {
+  padding-bottom: 8px;
+  color: var(--color-text-muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.month-calendar__day {
+  position: relative;
+  min-height: 40px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  color: var(--color-text-heading);
+  background: var(--color-surface-secondary);
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition:
+    background var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.month-calendar__day:hover:not(:disabled) {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.month-calendar__day:disabled {
+  color: var(--color-text-muted);
+  background: transparent;
+  opacity: 0.55;
+}
+
+.month-calendar__day--today {
+  border-color: var(--color-primary-border);
+  color: var(--color-primary);
+}
+
+.month-calendar__day--selected,
+.month-calendar__day--selected:hover:not(:disabled) {
+  border-color: var(--color-primary);
+  color: var(--color-text-inverse);
+  background: var(--color-primary);
+  box-shadow: 0 5px 12px rgba(100, 133, 235, 0.25);
+}
+
+/* Dot under the number for days with an appointment */
+.month-calendar__day--booked::after,
+.month-calendar__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-success);
+}
+
+.month-calendar__day--booked::after {
+  content: "";
+  position: absolute;
+  bottom: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.month-calendar__day--selected.month-calendar__day--booked::after {
+  background: var(--color-text-inverse);
+}
+
+.month-calendar__legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 20px;
+  margin-top: 20px;
+  color: var(--color-text-muted);
+  font-size: 0.78rem;
+}
+
+.month-calendar__legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.month-calendar__dot {
+  display: inline-block;
+}
+
+@media (max-width: 900px) {
+  .month-calendar__grid {
+    grid-auto-rows: auto;
+  }
+
+  .month-calendar__day {
+    aspect-ratio: 1;
+  }
+}
