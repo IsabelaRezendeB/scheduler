@@ -3,9 +3,11 @@ import { LuCalendarCheck } from "react-icons/lu";
 import { Button } from "../../../components/ui/button/Button";
 import { getAppointmentTypeLabel } from "../utils/appointmentTypes";
 import { formatShortDate } from "../utils/dates";
+import { formatProfessionalName } from "../utils/names";
 import "./AppointmentList.css";
 
-export function AppointmentList({ appointments, onCancel }) {
+// Patients see who will attend them; professionals see who booked
+export function AppointmentList({ appointments, onCancel, showPatient = false, emptyMessage }) {
   const [cancelingId, setCancelingId] = useState(null);
 
   const sortedAppointments = [...appointments].sort((a, b) =>
@@ -27,27 +29,31 @@ export function AppointmentList({ appointments, onCancel }) {
   }
 
   return (
-    <section className="appointment-list panel">
+    <section className="my-appointments panel">
       <h2 className="panel__title">Minhas consultas</h2>
 
       {sortedAppointments.length === 0 ? (
-        <p className="panel__empty">Você não tem consultas agendadas.</p>
+        <p className="panel__empty my-appointments__empty">{emptyMessage}</p>
       ) : (
-        <ul className="appointment-list__items">
+        <ul className="my-appointments__items">
           {sortedAppointments.map((appointment) => (
             <li
               key={appointment.id}
-              className={`appointment-list__item appointment-list__item--${appointment.type}`}
+              className={`my-appointments__item my-appointments__item--${appointment.type}`}
             >
-              <span className="appointment-list__icon" aria-hidden="true">
+              <span className="my-appointments__icon" aria-hidden="true">
                 <LuCalendarCheck />
               </span>
 
-              <div className="appointment-list__info">
+              <div className="my-appointments__info">
                 <strong>{formatShortDate(appointment.date)}</strong>
                 <span>
                   {appointment.time} · {getAppointmentTypeLabel(appointment.type)}
                 </span>
+                {showPatient && <span>Paciente: {appointment.patient.name}</span>}
+                {!showPatient && appointment.professional && (
+                  <span>{formatProfessionalName(appointment.professional.name)}</span>
+                )}
               </div>
 
               <Button

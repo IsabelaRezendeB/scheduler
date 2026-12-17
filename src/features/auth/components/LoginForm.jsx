@@ -1,7 +1,8 @@
-import { useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router";
 import { Button } from "../../../components/ui/button/Button";
 import { Input } from "../../../components/ui/input/Input";
+import { Toast } from "../../../components/ui/toast/Toast";
 import { useAuthService } from "../services/authServiceContext";
 import { saveSessionUser } from "../utils/session";
 
@@ -14,6 +15,16 @@ export function LoginForm() {
 
   const [error, setError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [toast, setToast] = useState(
+    justRegistered ? "Cadastro realizado! Entre com seu e-mail e senha." : null
+  );
+
+  const closeToast = useCallback(() => setToast(null), []);
+
+  // One-time navigation state: cleared so a page reload doesn't show the toast again
+  useEffect(() => {
+    if (location.state) navigate(location.pathname, { replace: true, state: null });
+  }, [location, navigate]);
 
   // Only runs when the browser validation passes
   async function handleSubmit(event) {
@@ -25,7 +36,7 @@ export function LoginForm() {
     try {
       const user = await authService.login({ email, password });
       saveSessionUser(user);
-      navigate("/calendar");
+      navigate("/calendar", { state: { loggedIn: true } });
     } catch (loginError) {
       setError(loginError.message);
     } finally {
@@ -35,6 +46,8 @@ export function LoginForm() {
 
   return (
     <form className="auth-form" onSubmit={handleSubmit}>
+      {toast && <Toast message={toast} onClose={closeToast} />}
+
       {demoCredentials && (
         <div className="auth-form__message auth-form__message--info">
           <strong>Conta de demonstração</strong>
@@ -45,11 +58,6 @@ export function LoginForm() {
             Senha: <code>{demoCredentials.password}</code>
           </span>
         </div>
-      )}
-      {justRegistered && !error && (
-        <p className="auth-form__message auth-form__message--success" role="status">
-          Cadastro realizado! Entre com seu e-mail e senha.
-        </p>
       )}
       {error && (
         <p className="auth-form__message auth-form__message--error" role="alert">

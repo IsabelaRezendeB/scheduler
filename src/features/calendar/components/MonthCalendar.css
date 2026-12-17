@@ -1,3 +1,8 @@
+.month-calendar {
+  display: flex;
+  flex-direction: column;
+}
+
 .month-calendar__header {
   display: flex;
   align-items: center;
@@ -40,8 +45,11 @@
 }
 
 .month-calendar__grid {
+  flex: 1;
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-template-rows: auto;
+  grid-auto-rows: minmax(40px, 1fr);
   gap: 6px;
   margin-top: 24px;
 }
@@ -58,7 +66,6 @@
 
 .month-calendar__day {
   position: relative;
-  aspect-ratio: 1;
   min-height: 40px;
   padding: 0;
   border: 1px solid transparent;
@@ -136,4 +143,14 @@
 
 .month-calendar__dot {
   display: inline-block;
+}
+
+@media (max-width: 900px) {
+  .month-calendar__grid {
+    grid-auto-rows: auto;
+  }
+
+  .month-calendar__day {
+    aspect-ratio: 1;
+  }
 }
