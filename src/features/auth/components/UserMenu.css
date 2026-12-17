@@ -1,0 +1,110 @@
+.user-menu {
+  position: relative;
+}
+
+.user-menu__trigger {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--color-primary-border);
+  border-radius: 50%;
+  color: var(--color-primary);
+  background: var(--color-primary-light);
+  font-size: 1.25rem;
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.user-menu__trigger:hover,
+.user-menu__trigger[aria-expanded="true"] {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 4px rgba(100, 133, 235, 0.15);
+}
+
+.user-menu__dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 150;
+  width: 260px;
+  padding: 8px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-lg);
+  animation: user-menu-enter 0.15s ease-out;
+}
+
+.user-menu__info {
+  display: grid;
+  gap: 4px;
+  padding: 10px 12px 14px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* Name and role on one line: the name is cut with "..." so it never pushes the role out */
+.user-menu__name-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.user-menu__name {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--color-text-heading);
+  font-size: 0.95rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.user-menu__role {
+  flex: none;
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  color: var(--color-primary);
+  background: var(--color-primary-light);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.user-menu__actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 6px;
+}
+
+.user-menu__logout {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border: 0;
+  border-radius: var(--radius-md);
+  color: var(--color-danger);
+  background: transparent;
+  font-size: 0.88rem;
+  font-weight: 650;
+  transition: background var(--transition-fast);
+}
+
+.user-menu__logout:hover {
+  background: var(--color-danger-light);
+}
+
+@keyframes user-menu-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .user-menu__dropdown {
+    animation: none;
+  }
+}

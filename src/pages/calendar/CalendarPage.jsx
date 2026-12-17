@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router";
 import { Header } from "../../components/layout/header/Header";
-import { Button } from "../../components/ui/button/Button";
 import { Toast } from "../../components/ui/toast/Toast";
+import { UserMenu } from "../../features/auth/components/UserMenu";
 import { useAuthService } from "../../features/auth/services/authServiceContext";
 import { clearSession, getSessionUser } from "../../features/auth/utils/session";
 import { AppointmentList } from "../../features/calendar/components/AppointmentList";
@@ -98,10 +98,7 @@ export function CalendarPage() {
       {toast && <Toast key={toast.id} message={toast.text} onClose={closeToast} />}
 
       <Header>
-        <span className="calendar-page__greeting">Olá, {firstName}</span>
-        <Button variant="outline" size="small" onClick={handleLogout}>
-          Sair
-        </Button>
+        <UserMenu user={user} onLogout={handleLogout} />
       </Header>
 
       <main className="calendar-page__content">

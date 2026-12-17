@@ -9,13 +9,6 @@
     var(--color-bg);
 }
 
-.calendar-page__greeting {
-  margin-right: 6px;
-  color: var(--color-text);
-  font-size: 0.9rem;
-  font-weight: 600;
-}
-
 .calendar-page__content {
   flex: 1;
   display: flex;
@@ -68,10 +61,6 @@
 @media (max-width: 600px) {
   .calendar-page {
     padding-top: 70px;
-  }
-
-  .calendar-page__greeting {
-    display: none;
   }
 
   .calendar-page__content {
