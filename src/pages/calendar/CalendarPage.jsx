@@ -9,9 +9,7 @@ import { AppointmentList } from "../../features/calendar/components/AppointmentL
 import { BookingPanel } from "../../features/calendar/components/BookingPanel";
 import { MonthCalendar } from "../../features/calendar/components/MonthCalendar";
 import { useCalendarService } from "../../features/calendar/services/calendarServiceContext";
-import { getAppointmentTypeLabel } from "../../features/calendar/utils/appointmentTypes";
 import { formatShortDate, startOfMonth } from "../../features/calendar/utils/dates";
-import { formatProfessionalName } from "../../features/calendar/utils/names";
 import "./CalendarPage.css";
 
 function getEmptyMessage(isProfessional, selectedDate) {
@@ -75,8 +73,7 @@ export function CalendarPage() {
     });
     setAppointments((current) => [...current, appointment]);
     showToast(
-      `Consulta (${getAppointmentTypeLabel(type)}) com ${formatProfessionalName(professional.name)} agendada para ` +
-        `${formatShortDate(appointment.date)} às ${time}.`
+      `Consulta agendada para ` + `${formatShortDate(appointment.date)} às ${time}.`
     );
   }
 
