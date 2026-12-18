@@ -45,7 +45,6 @@
   border-bottom: 1px solid var(--color-border);
 }
 
-/* Name and role on one line: the name is cut with "..." so it never pushes the role out */
 .user-menu__name-row {
   display: flex;
   align-items: center;
@@ -72,10 +71,30 @@
   font-weight: 700;
 }
 
+.user-menu__link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 6px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  color: var(--color-text);
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition: background var(--transition-fast);
+}
+
+.user-menu__link:hover {
+  color: var(--color-primary);
+  background: var(--color-primary-light);
+}
+
 .user-menu__actions {
   display: flex;
   justify-content: flex-end;
   margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--color-border);
 }
 
 .user-menu__logout {
