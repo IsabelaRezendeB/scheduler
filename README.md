@@ -1,16 +1,138 @@
-# React + Vite
+# Scheduler
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplicação web de agendamento adaptada para um cenário de consultas odontológicas, desenvolvida como projeto para a disciplina **Desenvolvimento Front-end Avançado** (PUC-Rio). Pacientes marcam e cancelam consultas escolhendo dia, tipo de atendimento, profissional e horário. Profissionais acompanham a própria agenda e gerenciam as permissões das contas.
 
-Currently, two official plugins are available:
+O projeto é **somente frontend**: o backend é simulado por *mocks* injetados na aplicação, que guardam os dados no navegador. Assim, tudo funciona sem servidor e pode ser trocado por uma API real sem alterar as telas.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## Funcionalidades
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+**Página inicial**
+- Apresentação da clínica, com uma ilustração de calendário e atalhos para entrar ou criar conta.
 
-## Expanding the ESLint configuration
+**Cadastro e login**
+- Cadastro com validação em tempo real: mensagens em vermelho embaixo de cada campo e máscara automática de telefone.
+- Login com aviso dos dados da conta de demonstração.
+- Botão para mostrar ou ocultar a senha.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+**Agenda do paciente** (`/calendar`)
+- Calendário do mês, com navegação entre meses. Dias passados e fins de semana ficam bloqueados.
+- Agendamento em três etapas, no mesmo painel:
+  1. Tipo de consulta: **Rotina**, **Retorno** ou **Urgência**.
+  2. Profissional.
+  3. Horário, com os horários ocupados visíveis e desabilitados.
+- Lista "Minhas consultas", com a cor de cada consulta definida pelo tipo. O cancelamento pede confirmação.
+
+**Agenda do profissional** (`/calendar`)
+- Lista das consultas que os pacientes marcaram com ele.
+- Ao clicar em um dia do calendário, a lista mostra só as consultas daquele dia.
+
+**Configurações** (`/settings`)
+- Menu lateral fixo que leva a cada seção.
+- Alteração de nome e de senha, com confirmação antes de salvar.
+- **Permissões** (apenas profissionais): tabela de usuários com ordenação por coluna. A função de cada conta (Paciente ou Profissional) é alterada por um seletor, e as mudanças só são aplicadas ao salvar.
+- Os botões de salvar ficam desabilitados enquanto não há alterações.
+
+**Em toda a aplicação**
+- Notificações (*toasts*) de sucesso no topo da tela.
+- Janela de confirmação própria, no lugar do `confirm` do navegador.
+- Tema claro e escuro, seguindo a preferência do sistema.
+- Layout responsivo para celular.
+
+---
+
+## Tecnologias
+
+| Ferramenta | Uso |
+|---|---|
+| [React 19](https://react.dev) | Interface |
+| [Vite 8](https://vite.dev) | Servidor de desenvolvimento e build |
+| [React Router](https://reactrouter.com) | Rotas |
+| [react-icons](https://react-icons.github.io/react-icons) | Ícones (conjuntos Lucide e Tabler) |
+| CSS puro com variáveis | Estilos, tema claro e escuro |
+| ESLint | Padronização do código |
+
+---
+
+## Como executar
+
+**Requisito:** Node.js **20.19+** ou **22.12+**. O arquivo `.nvmrc` indica a versão. Com o [nvm](https://github.com/nvm-sh/nvm), basta rodar `nvm use`.
+
+```bash
+npm install      # instala as dependências
+npm run dev      # inicia em http://localhost:5173
+```
+
+Outros comandos:
+
+```bash
+npm run build    # gera a versão de produção em dist/
+npm run preview  # serve a versão de produção localmente
+npm run lint     # verifica o código com o ESLint
+```
+
+### Contas de demonstração
+
+A tela de login mostra dados de contas prontas para uso. Outras contas de exemplo, de pacientes e de profissionais, estão definidas em `src/features/auth/services/mockAuthService.js`:
+
+| Tipo de conta | E-mail | Senha |
+|---|---|---|
+| Paciente | marcelo.barbosa@exemplo.com | `demo1234` |
+| Profissional | isabela.silva@sorriclinic.com | `prof1234` |
+
+Os pacientes de exemplo já começam com consultas marcadas com todos os profissionais, para demonstrar a agenda e o filtro por dia.
+
+### Reiniciar os dados
+
+Contas, consultas e sessão ficam salvas no `localStorage` do navegador. Para voltar ao estado inicial, abra o console do navegador (F12) e rode:
+
+```js
+localStorage.clear()
+```
+
+---
+
+## Estrutura do projeto
+
+```
+src/
+├── App.jsx              Rotas e injeção dos serviços (mocks)
+├── index.css            Variáveis de cores, tema escuro e estilos globais
+├── components/          Componentes reutilizáveis em qualquer tela
+│   ├── common/          Marca (logo)
+│   ├── layout/          Cabeçalho e rodapé
+│   └── ui/              Button, Input, Toast, ConfirmDialog
+├── features/            Regras e componentes de cada área do sistema
+│   ├── auth/            Login, cadastro, sessão, menu do usuário
+│   ├── calendar/        Calendário, agendamento, lista de consultas
+│   └── settings/        Formulários de conta e permissões
+├── pages/               Uma pasta por página; montam os componentes das features
+├── hooks/               Hooks compartilhados (ex.: useFormFields)
+└── utils/               Funções utilitárias (ex.: máscara de telefone)
+```
+
+Cada feature segue a mesma organização interna: `components/`, `services/` e `utils/`.
+
+---
+
+## Arquitetura
+
+### Backend simulado e injetado
+
+Cada feature tem um **serviço** com a mesma interface que uma API real teria:
+
+- `mockAuthService`: login, cadastro, contas e permissões.
+- `mockCalendarService`: consultas e horários disponíveis.
+
+Os serviços são entregues às telas pelo contexto do React, em `App.jsx`:
+
+```jsx
+<AuthServiceContext value={mockAuthService}>
+  <CalendarServiceContext value={mockCalendarService}>
+    ...
+```
+
+As telas usam apenas `useAuthService()` e `useCalendarService()`, sem saber se os dados vêm de um mock ou de uma API. Para conectar um backend real, basta criar um serviço com os mesmos métodos e trocá-lo nessas duas linhas. Os métodos esperados estão descritos no comentário do início de cada arquivo de mock.
+
+Os mocks simulam um tempo de resposta e devolvem erros com mensagens prontas para exibir. Quando o erro é de um campo específico, como "Este e-mail já está cadastrado.", ele indica o campo em `error.field`, para a mensagem aparecer embaixo dele.
