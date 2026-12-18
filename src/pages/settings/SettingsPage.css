@@ -102,16 +102,6 @@
   font-size: 0.85rem;
 }
 
-.settings-form .field__input:read-only {
-  color: var(--color-text-muted);
-  background: var(--color-surface-secondary);
-  cursor: default;
-}
-
-.settings-form .field__input:read-only:hover {
-  border-color: var(--color-border-strong);
-}
-
 
 /* ========================================
    RESPONSIVE

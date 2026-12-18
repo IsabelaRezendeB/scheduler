@@ -8,7 +8,8 @@
  *   getUsers({ email })                      -> Promise<User[]>   (professionals only)
  *   updateUserRoles({ email, changes: [{ email, role }] }) -> Promise<User[]> (professionals only)
  * User: { name, email, phone, role: "client" | "professional" }
- * Methods reject with an Error whose message can be shown to the user.
+ * Methods reject with an Error whose message can be shown to the user;
+ * when the problem is in a specific form field, the error also has `field` with that field's name.
  * `demoCredentials` is mock-only: the login page shows it while there is no real backend.
  * Professional names are stored without "Dr." / "Dra."; the screens add the title.
  */
@@ -100,6 +101,10 @@ function updateUser(email, changes) {
   return updatedUser;
 }
 
+function fieldError(field, message) {
+  return Object.assign(new Error(message), { field });
+}
+
 function requireProfessional(email) {
   if (readUsers().find((item) => item.email === email)?.role !== "professional") {
     throw new Error("Apenas profissionais podem gerenciar permissões.");
@@ -136,7 +141,7 @@ export const mockAuthService = {
     const users = readUsers();
     const normalizedEmail = email.trim().toLowerCase();
     if (users.some((item) => item.email === normalizedEmail)) {
-      throw new Error("Este e-mail já está cadastrado.");
+      throw fieldError("email", "Este e-mail já está cadastrado.");
     }
 
     const user = { name: name.trim(), email: normalizedEmail, phone, password, role: "client" };
@@ -164,13 +169,13 @@ export const mockAuthService = {
 
     const user = readUsers().find((item) => item.email === email);
     if (!user || user.password !== currentPassword) {
-      throw new Error("A senha atual está incorreta.");
+      throw fieldError("currentPassword", "A senha atual está incorreta.");
     }
     if (newPassword.length < 8) {
-      throw new Error("A nova senha deve ter pelo menos 8 caracteres.");
+      throw fieldError("newPassword", "A nova senha deve ter pelo menos 8 caracteres.");
     }
     if (newPassword === currentPassword) {
-      throw new Error("A nova senha deve ser diferente da atual.");
+      throw fieldError("newPassword", "A nova senha deve ser diferente da atual.");
     }
 
     updateUser(email, { password: newPassword });

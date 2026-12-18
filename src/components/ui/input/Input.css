@@ -10,6 +10,12 @@
   font-weight: 650;
 }
 
+.field__control {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
 .field__input {
   width: 100%;
   min-height: 48px;
@@ -23,8 +29,20 @@
     box-shadow var(--transition-fast);
 }
 
-.field__input:hover {
+.field__input--with-toggle {
+  padding-right: 48px;
+}
+
+.field__input:hover:not(:disabled) {
   border-color: var(--color-primary-border);
+}
+
+/* Not editable: no caret, no selection, no hover highlight */
+.field__input:disabled {
+  color: var(--color-text-muted);
+  background: var(--color-surface-secondary);
+  cursor: default;
+  user-select: none;
 }
 
 .field__input:focus-visible {
@@ -40,6 +58,46 @@
 
 .field__input:user-invalid:focus-visible {
   box-shadow: 0 0 0 4px rgba(217, 83, 83, 0.15);
+}
+
+.field__toggle {
+  position: absolute;
+  right: 6px;
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  color: var(--color-text-muted);
+  background: transparent;
+  font-size: 1.1rem;
+  transition:
+    color var(--transition-fast),
+    background var(--transition-fast);
+}
+
+.field__toggle:hover {
+  color: var(--color-primary);
+  background: var(--color-primary-light);
+}
+
+/* Errors set by the form (`error` prop) */
+.field--error .field__input,
+.field--error .field__input:hover:not(:disabled) {
+  border-color: var(--color-danger);
+}
+
+.field--error .field__input:focus-visible {
+  box-shadow: 0 0 0 4px rgba(217, 83, 83, 0.15);
+}
+
+.field__error {
+  color: var(--color-danger);
+  font-size: 0.78rem;
+  font-weight: 550;
+  line-height: 1.4;
 }
 
 .field__hint {

@@ -53,6 +53,14 @@
   .settings-nav__list {
     display: flex;
   }
+
+  .settings-nav__list > li {
+    flex: 1 0 auto;
+  }
+
+  .settings-nav__link {
+    justify-content: center;
+  }
 }
 
 @media (max-width: 600px) {

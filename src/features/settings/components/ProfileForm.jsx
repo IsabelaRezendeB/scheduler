@@ -58,7 +58,7 @@ export function ProfileForm({ user, onSaved }) {
           type="email"
           value={user.email}
           hint="O e-mail não pode ser alterado."
-          readOnly
+          disabled
         />
 
         <div className="settings-form__actions">
