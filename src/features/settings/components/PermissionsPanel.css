@@ -1,0 +1,206 @@
+.permissions__description {
+  margin-top: 6px;
+  color: var(--color-text-muted);
+  font-size: 0.88rem;
+}
+
+.permissions__error {
+  margin-top: 16px;
+}
+
+.permissions__table-wrapper {
+  margin-top: 18px;
+  overflow-x: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.permissions__table {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.permissions__table th,
+.permissions__table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.permissions__table th + th,
+.permissions__table td + td {
+  border-left: 1px solid var(--color-border);
+}
+
+.permissions__table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.permissions__table th {
+  padding-block: 10px;
+  background: var(--color-surface-secondary);
+}
+
+.permissions__table th:last-child {
+  width: 170px;
+}
+
+.permissions__sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  color: var(--color-text-heading);
+  background: transparent;
+  font-size: 0.8rem;
+  font-weight: 650;
+}
+
+.permissions__sort svg {
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+}
+
+.permissions__sort:hover,
+.permissions__sort:hover svg,
+.permissions__table th[aria-sort="ascending"] svg,
+.permissions__table th[aria-sort="descending"] svg {
+  color: var(--color-primary);
+}
+
+/* Rows with an unsaved role change */
+.permissions__row--changed td {
+  background: color-mix(in srgb, var(--color-primary-light) 60%, transparent);
+}
+
+.permissions__user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.permissions__avatar {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  flex: none;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--color-primary);
+  background: var(--color-primary-light);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.permissions__name {
+  overflow: hidden;
+  color: var(--color-text-heading);
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.permissions__self {
+  flex: none;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  color: var(--color-text-muted);
+  background: var(--color-surface-secondary);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.permissions__email {
+  max-width: 240px;
+  overflow: hidden;
+  color: var(--color-text);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.permissions__role {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.permissions__role select {
+  appearance: none;
+  padding: 6px 28px 6px 10px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  color: inherit;
+  background: transparent;
+  font-size: 0.88rem;
+  font-weight: 650;
+  cursor: pointer;
+  transition:
+    border-color var(--transition-fast),
+    background var(--transition-fast);
+}
+
+.permissions__role select:hover:not(:disabled) {
+  border-color: var(--color-border-strong);
+  background: var(--color-surface);
+}
+
+.permissions__role select:focus-visible {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(100, 133, 235, 0.15);
+}
+
+.permissions__role select:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.permissions__role-icon {
+  position: absolute;
+  right: 8px;
+  pointer-events: none;
+}
+
+.permissions__role select:disabled + .permissions__role-icon {
+  display: none;
+}
+
+.permissions__role--professional {
+  color: var(--color-primary);
+}
+
+.permissions__role--client {
+  color: var(--color-success);
+}
+
+.permissions__footer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.permissions__pending {
+  margin-right: auto;
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+}
+
+@media (max-width: 600px) {
+  .permissions__footer {
+    flex-wrap: wrap;
+  }
+
+  .permissions__pending {
+    width: 100%;
+  }
+
+  .permissions__footer .button {
+    flex: 1 1 100%;
+  }
+}

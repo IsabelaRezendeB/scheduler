@@ -3,8 +3,13 @@
  *   login({ email, password })              -> Promise<User>
  *   signup({ name, email, phone, password }) -> Promise<User>
  *   getProfessionals()                       -> Promise<{ name, email }[]>
+ *   updateProfile({ email, name })           -> Promise<User>
+ *   changePassword({ email, currentPassword, newPassword }) -> Promise<void>
+ *   getUsers({ email })                      -> Promise<User[]>   (professionals only)
+ *   updateUserRoles({ email, changes: [{ email, role }] }) -> Promise<User[]> (professionals only)
  * User: { name, email, phone, role: "client" | "professional" }
- * login and signup reject with an Error whose message can be shown to the user.
+ * Methods reject with an Error whose message can be shown to the user;
+ * when the problem is in a specific form field, the error also has `field` with that field's name.
  * `demoCredentials` is mock-only: the login page shows it while there is no real backend.
  * Professional names are stored without "Dr." / "Dra."; the screens add the title.
  */
@@ -13,8 +18,8 @@ const STORAGE_KEY = "sorriclinic:users";
 const RESPONSE_DELAY_MS = 700;
 
 export const DEMO_USER = {
-  name: "Paciente Demo",
-  email: "demo@exemplo.com",
+  name: "Marcelo Barbosa",
+  email: "marcelo.barbosa@exemplo.com",
   phone: "(31) 99999-0000",
   password: "demo1234",
   role: "client",
@@ -41,8 +46,8 @@ export const MOCK_PATIENTS = [
 // Professional accounts are created by the clinic, not through the sign-up page
 export const MOCK_PROFESSIONALS = [
   {
-    name: "Camila Rocha",
-    email: "camila.rocha@sorriclinic.com",
+    name: "Isabela Silva",
+    email: "isabela.silva@sorriclinic.com",
     phone: "(31) 3333-0001",
     password: "prof1234",
     role: "professional",
@@ -69,12 +74,12 @@ function wait(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
-// Users persist in localStorage so a page reload keeps the accounts created.
-// Seed accounts always come from the code (so edits here take effect), and accounts without a role are clients.
+// Users persist in localStorage so a page reload keeps the accounts and the changes made in the app.
+// Seed accounts missing from the saved data are added, and accounts without a role are clients.
 function readUsers() {
   const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "[]");
-  const signedUpUsers = saved.filter((user) => !SEED_USERS.some((seed) => seed.email === user.email));
-  return [...SEED_USERS, ...signedUpUsers].map((user) => ({ role: "client", ...user }));
+  const missingSeeds = SEED_USERS.filter((seed) => !saved.some((user) => user.email === seed.email));
+  return [...saved, ...missingSeeds].map((user) => ({ role: "client", ...user }));
 }
 
 function saveUsers(users) {
@@ -86,6 +91,26 @@ function toPublicUser(user) {
   return { name: user.name, email: user.email, phone: user.phone, role: user.role };
 }
 
+function updateUser(email, changes) {
+  const users = readUsers();
+  const user = users.find((item) => item.email === email);
+  if (!user) throw new Error("Conta não encontrada.");
+
+  const updatedUser = { ...user, ...changes };
+  saveUsers(users.map((item) => (item.email === email ? updatedUser : item)));
+  return updatedUser;
+}
+
+function fieldError(field, message) {
+  return Object.assign(new Error(message), { field });
+}
+
+function requireProfessional(email) {
+  if (readUsers().find((item) => item.email === email)?.role !== "professional") {
+    throw new Error("Apenas profissionais podem gerenciar permissões.");
+  }
+}
+
 // Mock-only helper so the calendar mock can show patient and professional names
 export function findMockUser(email) {
   const user = readUsers().find((item) => item.email === email);
@@ -93,7 +118,11 @@ export function findMockUser(email) {
 }
 
 export const mockAuthService = {
-  demoCredentials: { email: DEMO_USER.email, password: DEMO_USER.password },
+  // Read on every access, so the login card follows a password changed in the settings
+  get demoCredentials() {
+    const demo = readUsers().find((user) => user.email === DEMO_USER.email);
+    return { email: demo.email, password: demo.password };
+  },
 
   async login({ email, password }) {
     await wait(RESPONSE_DELAY_MS);
@@ -112,7 +141,7 @@ export const mockAuthService = {
     const users = readUsers();
     const normalizedEmail = email.trim().toLowerCase();
     if (users.some((item) => item.email === normalizedEmail)) {
-      throw new Error("Este e-mail já está cadastrado.");
+      throw fieldError("email", "Este e-mail já está cadastrado.");
     }
 
     const user = { name: name.trim(), email: normalizedEmail, phone, password, role: "client" };
@@ -126,5 +155,53 @@ export const mockAuthService = {
     return readUsers()
       .filter((user) => user.role === "professional")
       .map((user) => ({ name: user.name, email: user.email }));
+  },
+
+  async updateProfile({ email, name }) {
+    await wait(RESPONSE_DELAY_MS);
+
+    if (!name.trim()) throw new Error("Informe seu nome.");
+    return toPublicUser(updateUser(email, { name: name.trim() }));
+  },
+
+  async changePassword({ email, currentPassword, newPassword }) {
+    await wait(RESPONSE_DELAY_MS);
+
+    const user = readUsers().find((item) => item.email === email);
+    if (!user || user.password !== currentPassword) {
+      throw fieldError("currentPassword", "A senha atual está incorreta.");
+    }
+    if (newPassword.length < 8) {
+      throw fieldError("newPassword", "A nova senha deve ter pelo menos 8 caracteres.");
+    }
+    if (newPassword === currentPassword) {
+      throw fieldError("newPassword", "A nova senha deve ser diferente da atual.");
+    }
+
+    updateUser(email, { password: newPassword });
+  },
+
+  async getUsers({ email }) {
+    await wait(RESPONSE_DELAY_MS);
+
+    requireProfessional(email);
+    return readUsers()
+      .map(toPublicUser)
+      .sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
+  },
+
+  // Applies all role changes in a single request, after checking every one of them
+  async updateUserRoles({ email, changes }) {
+    await wait(RESPONSE_DELAY_MS);
+
+    requireProfessional(email);
+    if (changes.some((change) => change.email === email)) {
+      throw new Error("Você não pode alterar a sua própria permissão.");
+    }
+    if (changes.some(({ role }) => role !== "client" && role !== "professional")) {
+      throw new Error("Permissão inválida.");
+    }
+
+    return changes.map((change) => toPublicUser(updateUser(change.email, { role: change.role })));
   },
 };

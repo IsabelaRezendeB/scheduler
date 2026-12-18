@@ -7,6 +7,7 @@ import { mockCalendarService } from "./features/calendar/services/mockCalendarSe
 import { CalendarPage } from "./pages/calendar/CalendarPage";
 import { HomePage } from "./pages/home/HomePage";
 import { LoginPage } from "./pages/login/LoginPage";
+import { SettingsPage } from "./pages/settings/SettingsPage";
 import { SignupPage } from "./pages/signup/SignupPage";
 
 export default function App() {
@@ -23,6 +24,14 @@ export default function App() {
               element={
                 <RequireSession>
                   <CalendarPage />
+                </RequireSession>
+              }
+            />
+            <Route
+              path="/settings"
+              element={
+                <RequireSession>
+                  <SettingsPage />
                 </RequireSession>
               }
             />

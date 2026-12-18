@@ -9,8 +9,8 @@ const WEEK_DAYS = [
 ];
 
 const APPOINTMENTS = [
-  { time: "09:00 AM", title: "Consulta de rotina", doctor: "Dra. Isadora", color: "blue" },
-  { time: "11:30 AM", title: "Consulta de retorno", doctor: "Dr. Guilherme", color: "green" },
+  { time: "09:00 AM", title: "Consulta de rotina", doctor: "Dra. Isadora", type: "routine" },
+  { time: "11:30 AM", title: "Consulta de retorno", doctor: "Dr. Guilherme", type: "follow-up" },
 ];
 
 export function CalendarPreview() {
@@ -36,8 +36,8 @@ export function CalendarPreview() {
       </div>
 
       <div className="appointment-list">
-        {APPOINTMENTS.map(({ time, title, doctor, color }) => (
-          <div className={`appointment appointment--${color}`} key={time}>
+        {APPOINTMENTS.map(({ time, title, doctor, type }) => (
+          <div className={`appointment appointment--${type}`} key={time}>
             <span className="appointment__time">{time}</span>
             <div>
               <strong>{title}</strong>

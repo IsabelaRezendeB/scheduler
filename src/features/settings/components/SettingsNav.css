@@ -1,0 +1,75 @@
+.settings-nav {
+  position: sticky;
+  top: 106px;
+  padding: 10px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-md);
+}
+
+.settings-nav__list {
+  display: grid;
+  gap: 4px;
+}
+
+.settings-nav__link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 14px;
+  border-radius: var(--radius-md);
+  color: var(--color-text);
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition:
+    background var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.settings-nav__link svg {
+  flex: none;
+  font-size: 1.1rem;
+}
+
+.settings-nav__link:hover {
+  color: var(--color-primary);
+}
+
+.settings-nav__link[aria-current="true"] {
+  color: var(--color-primary);
+  background: var(--color-primary-light);
+}
+
+@media (max-width: 900px) {
+  .settings-nav {
+    top: 82px;
+    z-index: 50;
+    padding: 6px;
+    overflow-x: auto;
+  }
+
+  .settings-nav__list {
+    display: flex;
+  }
+
+  .settings-nav__list > li {
+    flex: 1 0 auto;
+  }
+
+  .settings-nav__link {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 600px) {
+  .settings-nav {
+    top: 70px;
+  }
+
+  .settings-nav__link {
+    padding: 9px 12px;
+    font-size: 0.84rem;
+  }
+}

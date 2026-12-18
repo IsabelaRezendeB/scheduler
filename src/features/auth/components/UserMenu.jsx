@@ -1,13 +1,10 @@
 import { useEffect, useRef, useState } from "react";
-import { LuLogOut, LuUserRound } from "react-icons/lu";
+import { LuLogOut, LuSettings, LuUserRound } from "react-icons/lu";
+import { Link } from "react-router";
+import { getRoleLabel } from "../utils/roles";
 import "./UserMenu.css";
 
-const ROLE_LABELS = {
-  client: "Paciente",
-  professional: "Profissional",
-};
-
-// Icon button in the header that opens a dropdown with the logged user and the logout action
+// Icon button in the header that opens a dropdown with the logged user, the settings link and logout
 export function UserMenu({ user, onLogout }) {
   const [isOpen, setIsOpen] = useState(false);
   const menuRef = useRef(null);
@@ -52,9 +49,14 @@ export function UserMenu({ user, onLogout }) {
               <strong className="user-menu__name" title={user.name}>
                 {user.name}
               </strong>
-              <span className="user-menu__role">{ROLE_LABELS[user.role] ?? ROLE_LABELS.client}</span>
+              <span className="user-menu__role">{getRoleLabel(user.role)}</span>
             </div>
           </div>
+
+          <Link className="user-menu__link" to="/settings">
+            <LuSettings aria-hidden="true" />
+            Configurações
+          </Link>
 
           <div className="user-menu__actions">
             <button className="user-menu__logout" type="button" onClick={onLogout}>

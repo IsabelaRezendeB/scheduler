@@ -228,6 +228,7 @@
 
 .appointment-list {
   display: grid;
+  gap: 11px;
 }
 
 .appointment {
@@ -239,12 +240,19 @@
   border-radius: 12px;
 }
 
-.appointment--blue {
-  background: var(--color-primary-light);
+.appointment--routine {
+  --type-color: var(--color-event-green-text);
+  background: var(--color-event-green);
 }
 
-.appointment--green {
-  background: var(--color-success-light);
+.appointment--follow-up {
+  --type-color: var(--color-event-purple-text);
+  background: var(--color-event-purple);
+}
+
+.appointment--urgent {
+  --type-color: var(--color-event-red-text);
+  background: var(--color-event-red);
 }
 
 .appointment__time {
@@ -272,11 +280,7 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--color-primary);
-}
-
-.appointment--green .appointment__dot {
-  background: var(--color-success);
+  background: var(--type-color, var(--color-primary));
 }
 
 .visual-card__footer {
