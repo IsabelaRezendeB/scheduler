@@ -1,0 +1,44 @@
+[
+  {
+    "name": "Marcelo Barbosa",
+    "email": "marcelo.barbosa@exemplo.com",
+    "phone": "(31) 99999-0000",
+    "password": "demo1234",
+    "role": "client"
+  },
+  {
+    "name": "Mariana Alves",
+    "email": "mariana.alves@exemplo.com",
+    "phone": "(31) 98888-1111",
+    "password": "demo1234",
+    "role": "client"
+  },
+  {
+    "name": "Lucas Ferreira",
+    "email": "lucas.ferreira@exemplo.com",
+    "phone": "(31) 98888-2222",
+    "password": "demo1234",
+    "role": "client"
+  },
+  {
+    "name": "Isabela Silva",
+    "email": "isabela.silva@sorriclinic.com",
+    "phone": "(31) 3333-0001",
+    "password": "prof1234",
+    "role": "professional"
+  },
+  {
+    "name": "Rafael Mendes",
+    "email": "rafael.mendes@sorriclinic.com",
+    "phone": "(31) 3333-0002",
+    "password": "prof1234",
+    "role": "professional"
+  },
+  {
+    "name": "Juliana Prado",
+    "email": "juliana.prado@sorriclinic.com",
+    "phone": "(31) 3333-0003",
+    "password": "prof1234",
+    "role": "professional"
+  }
+]

@@ -73,7 +73,7 @@
   font-size: 0.8rem;
 }
 
-.my-appointments__empty {
+.my-appointments__status {
   flex: 1;
   display: grid;
   place-items: center;

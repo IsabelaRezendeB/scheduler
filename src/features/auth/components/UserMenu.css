@@ -61,16 +61,6 @@
   white-space: nowrap;
 }
 
-.user-menu__role {
-  flex: none;
-  padding: 3px 10px;
-  border-radius: var(--radius-full);
-  color: var(--color-primary);
-  background: var(--color-primary-light);
-  font-size: 0.72rem;
-  font-weight: 700;
-}
-
 .user-menu__link {
   display: flex;
   align-items: center;

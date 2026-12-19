@@ -1,5 +1,6 @@
 import { useId, useState } from "react";
 import { LuEye, LuEyeOff } from "react-icons/lu";
+import { Tooltip } from "../tooltip/Tooltip";
 import "./Input.css";
 
 /**
@@ -31,15 +32,22 @@ export function Input({ label, hint, error, type = "text", ...rest }) {
         />
 
         {isPassword && (
-          <button
-            className="field__toggle"
-            type="button"
-            onClick={() => setIsPasswordVisible((visible) => !visible)}
-            aria-label={isPasswordVisible ? "Hide password" : "Show password"}
-            aria-pressed={isPasswordVisible}
+          <Tooltip
+            className="field__toggle-tooltip"
+            label={isPasswordVisible ? "Ocultar senha" : "Mostrar senha"}
+            placement="top"
+            align="end"
           >
-            {isPasswordVisible ? <LuEyeOff aria-hidden="true" /> : <LuEye aria-hidden="true" />}
-          </button>
+            <button
+              className="field__toggle"
+              type="button"
+              onClick={() => setIsPasswordVisible((visible) => !visible)}
+              aria-label={isPasswordVisible ? "Hide password" : "Show password"}
+              aria-pressed={isPasswordVisible}
+            >
+              {isPasswordVisible ? <LuEyeOff aria-hidden="true" /> : <LuEye aria-hidden="true" />}
+            </button>
+          </Tooltip>
         )}
       </div>
 

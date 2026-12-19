@@ -3,6 +3,7 @@ import { LuArrowLeft, LuLock, LuShieldCheck, LuUserRound } from "react-icons/lu"
 import { Link, useNavigate } from "react-router";
 import { Header } from "../../components/layout/header/Header";
 import { Toast } from "../../components/ui/toast/Toast";
+import { Tooltip } from "../../components/ui/tooltip/Tooltip";
 import { UserMenu } from "../../features/auth/components/UserMenu";
 import { getRoleLabel } from "../../features/auth/utils/roles";
 import { clearSession, getSessionUser, saveSessionUser } from "../../features/auth/utils/session";
@@ -95,14 +96,11 @@ export function SettingsPage() {
       <main className="settings-page__content">
         <header className="settings-page__intro">
           <div className="settings-page__title-row">
-            <Link
-              className="settings-page__back"
-              to="/calendar"
-              title="Voltar para a agenda"
-              aria-label="Back to calendar"
-            >
-              <LuArrowLeft aria-hidden="true" />
-            </Link>
+            <Tooltip label="Voltar" align="start">
+              <Link className="settings-page__back" to="/calendar" aria-label="Back to calendar">
+                <LuArrowLeft aria-hidden="true" />
+              </Link>
+            </Tooltip>
             <h1>Configurações</h1>
           </div>
           <p>

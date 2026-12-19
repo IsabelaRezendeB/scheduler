@@ -13,21 +13,10 @@
 
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
 
   background: var(--color-bg);
   border-top: 1px solid var(--color-border);
-}
-
-.site-footer .brand {
-  font-size: 0.9rem;
-}
-
-.site-footer .brand__mark {
-  width: 28px;
-  height: 28px;
-  border-radius: 8px;
-  font-size: 17px;
 }
 
 .site-footer > span {

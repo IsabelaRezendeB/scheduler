@@ -15,10 +15,12 @@ export function HeroSection() {
         </p>
 
         <div className="hero__actions">
-          <Button variant="primary" to="/login">
+          {/* Guests are sent to the login page by RequireSession */}
+          <Button variant="primary" to="/calendar">
             Agendar consulta
           </Button>
-          <Button variant="text" href="#contact" >
+          {/* No contact page yet: the link leads to the 404 page */}
+          <Button variant="text" to="/contact">
             Contate-nos
           </Button>
         </div>

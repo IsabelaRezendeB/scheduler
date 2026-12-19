@@ -1,3 +1,5 @@
+import { fetchJson } from "../../../utils/fetchJson";
+
 /**
  * Mock backend for authentication. A real implementation must expose the same methods:
  *   login({ email, password })              -> Promise<User>
@@ -10,75 +12,28 @@
  * User: { name, email, phone, role: "client" | "professional" }
  * Methods reject with an Error whose message can be shown to the user;
  * when the problem is in a specific form field, the error also has `field` with that field's name.
- * `demoCredentials` is mock-only: the login page shows it while there is no real backend.
+ * `getDemoAccounts()` is mock-only: the login page lists them while there is no real backend.
+ * The sample accounts are read from public/data/users.json, as if they came from a server.
  * Professional names are stored without "Dr." / "Dra."; the screens add the title.
  */
 
 const STORAGE_KEY = "sorriclinic:users";
+const SEED_PATH = "data/users.json";
 const RESPONSE_DELAY_MS = 700;
 
-export const DEMO_USER = {
-  name: "Marcelo Barbosa",
-  email: "marcelo.barbosa@exemplo.com",
-  phone: "(31) 99999-0000",
-  password: "demo1234",
-  role: "client",
-};
-
-// Extra patients with appointments already booked, to show the professionals' day filter
-export const MOCK_PATIENTS = [
-  {
-    name: "Mariana Alves",
-    email: "mariana.alves@exemplo.com",
-    phone: "(31) 98888-1111",
-    password: "demo1234",
-    role: "client",
-  },
-  {
-    name: "Lucas Ferreira",
-    email: "lucas.ferreira@exemplo.com",
-    phone: "(31) 98888-2222",
-    password: "demo1234",
-    role: "client",
-  },
-];
-
-// Professional accounts are created by the clinic, not through the sign-up page
-export const MOCK_PROFESSIONALS = [
-  {
-    name: "Isabela Silva",
-    email: "isabela.silva@sorriclinic.com",
-    phone: "(31) 3333-0001",
-    password: "prof1234",
-    role: "professional",
-  },
-  {
-    name: "Rafael Mendes",
-    email: "rafael.mendes@sorriclinic.com",
-    phone: "(31) 3333-0002",
-    password: "prof1234",
-    role: "professional",
-  },
-  {
-    name: "Juliana Prado",
-    email: "juliana.prado@sorriclinic.com",
-    phone: "(31) 3333-0003",
-    password: "prof1234",
-    role: "professional",
-  },
-];
-
-const SEED_USERS = [DEMO_USER, ...MOCK_PATIENTS, ...MOCK_PROFESSIONALS];
+// Accounts listed on the login page so the MVP can be tried as a patient and as a professional
+const DEMO_ACCOUNT_EMAILS = ["marcelo.barbosa@exemplo.com", "isabela.silva@sorriclinic.com"];
 
 function wait(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
 // Users persist in localStorage so a page reload keeps the accounts and the changes made in the app.
-// Seed accounts missing from the saved data are added, and accounts without a role are clients.
-function readUsers() {
+// Sample accounts missing from the saved data are added, and accounts without a role are clients.
+async function readUsers() {
+  const seedUsers = await fetchJson(SEED_PATH);
   const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "[]");
-  const missingSeeds = SEED_USERS.filter((seed) => !saved.some((user) => user.email === seed.email));
+  const missingSeeds = seedUsers.filter((seed) => !saved.some((user) => user.email === seed.email));
   return [...saved, ...missingSeeds].map((user) => ({ role: "client", ...user }));
 }
 
@@ -91,8 +46,8 @@ function toPublicUser(user) {
   return { name: user.name, email: user.email, phone: user.phone, role: user.role };
 }
 
-function updateUser(email, changes) {
-  const users = readUsers();
+async function updateUser(email, changes) {
+  const users = await readUsers();
   const user = users.find((item) => item.email === email);
   if (!user) throw new Error("Conta não encontrada.");
 
@@ -105,29 +60,33 @@ function fieldError(field, message) {
   return Object.assign(new Error(message), { field });
 }
 
-function requireProfessional(email) {
-  if (readUsers().find((item) => item.email === email)?.role !== "professional") {
+async function requireProfessional(email) {
+  const users = await readUsers();
+  if (users.find((item) => item.email === email)?.role !== "professional") {
     throw new Error("Apenas profissionais podem gerenciar permissões.");
   }
 }
 
 // Mock-only helper so the calendar mock can show patient and professional names
-export function findMockUser(email) {
-  const user = readUsers().find((item) => item.email === email);
-  return user ? toPublicUser(user) : null;
+export async function getMockUsers() {
+  return (await readUsers()).map(toPublicUser);
 }
 
 export const mockAuthService = {
-  // Read on every access, so the login card follows a password changed in the settings
-  get demoCredentials() {
-    const demo = readUsers().find((user) => user.email === DEMO_USER.email);
-    return { email: demo.email, password: demo.password };
+  // Reads the current data, so the login card follows a name or password changed in the settings.
+  // No simulated delay: this helper only exists while there is no real backend.
+  async getDemoAccounts() {
+    const users = await readUsers();
+    return DEMO_ACCOUNT_EMAILS.map((email) => {
+      const { name, role, password } = users.find((user) => user.email === email);
+      return { name, email, role, password };
+    });
   },
 
   async login({ email, password }) {
     await wait(RESPONSE_DELAY_MS);
 
-    const user = readUsers().find((item) => item.email === email.trim().toLowerCase());
+    const user = (await readUsers()).find((item) => item.email === email.trim().toLowerCase());
     if (!user || user.password !== password) {
       throw new Error("E-mail ou senha incorretos.");
     }
@@ -138,7 +97,7 @@ export const mockAuthService = {
   async signup({ name, email, phone, password }) {
     await wait(RESPONSE_DELAY_MS);
 
-    const users = readUsers();
+    const users = await readUsers();
     const normalizedEmail = email.trim().toLowerCase();
     if (users.some((item) => item.email === normalizedEmail)) {
       throw fieldError("email", "Este e-mail já está cadastrado.");
@@ -152,7 +111,7 @@ export const mockAuthService = {
 
   async getProfessionals() {
     await wait(RESPONSE_DELAY_MS);
-    return readUsers()
+    return (await readUsers())
       .filter((user) => user.role === "professional")
       .map((user) => ({ name: user.name, email: user.email }));
   },
@@ -161,13 +120,13 @@ export const mockAuthService = {
     await wait(RESPONSE_DELAY_MS);
 
     if (!name.trim()) throw new Error("Informe seu nome.");
-    return toPublicUser(updateUser(email, { name: name.trim() }));
+    return toPublicUser(await updateUser(email, { name: name.trim() }));
   },
 
   async changePassword({ email, currentPassword, newPassword }) {
     await wait(RESPONSE_DELAY_MS);
 
-    const user = readUsers().find((item) => item.email === email);
+    const user = (await readUsers()).find((item) => item.email === email);
     if (!user || user.password !== currentPassword) {
       throw fieldError("currentPassword", "A senha atual está incorreta.");
     }
@@ -178,14 +137,14 @@ export const mockAuthService = {
       throw fieldError("newPassword", "A nova senha deve ser diferente da atual.");
     }
 
-    updateUser(email, { password: newPassword });
+    await updateUser(email, { password: newPassword });
   },
 
   async getUsers({ email }) {
     await wait(RESPONSE_DELAY_MS);
 
-    requireProfessional(email);
-    return readUsers()
+    await requireProfessional(email);
+    return (await readUsers())
       .map(toPublicUser)
       .sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
   },
@@ -194,7 +153,7 @@ export const mockAuthService = {
   async updateUserRoles({ email, changes }) {
     await wait(RESPONSE_DELAY_MS);
 
-    requireProfessional(email);
+    await requireProfessional(email);
     if (changes.some((change) => change.email === email)) {
       throw new Error("Você não pode alterar a sua própria permissão.");
     }
@@ -202,6 +161,10 @@ export const mockAuthService = {
       throw new Error("Permissão inválida.");
     }
 
-    return changes.map((change) => toPublicUser(updateUser(change.email, { role: change.role })));
+    const updatedUsers = [];
+    for (const { email: userEmail, role } of changes) {
+      updatedUsers.push(toPublicUser(await updateUser(userEmail, { role })));
+    }
+    return updatedUsers;
   },
 };

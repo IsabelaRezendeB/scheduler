@@ -1,9 +1,5 @@
-import {
-  DEMO_USER,
-  MOCK_PATIENTS,
-  MOCK_PROFESSIONALS,
-  findMockUser,
-} from "../../auth/services/mockAuthService";
+import { fetchJson } from "../../../utils/fetchJson";
+import { getMockUsers } from "../../auth/services/mockAuthService";
 import { APPOINTMENT_TYPES } from "../utils/appointmentTypes";
 import { fromDateKey, isPast, isWeekend, toDateKey } from "../utils/dates";
 
@@ -21,9 +17,11 @@ import { fromDateKey, isPast, isWeekend, toDateKey } from "../utils/dates";
  *   patient: { name, email },
  *   professional: { name, email }
  * }
+ * The sample appointments are read from public/data/appointments.json, as if they came from a server.
  */
 
 const STORAGE_KEY = "sorriclinic:appointments";
+const SEED_PATH = "data/appointments.json";
 const RESPONSE_DELAY_MS = 500;
 const OPENING_HOURS = ["08:00", "09:00", "10:00", "11:00", "13:00", "14:00", "15:00", "16:00"];
 
@@ -31,36 +29,11 @@ function wait(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
-const [CAMILA, RAFAEL, JULIANA] = MOCK_PROFESSIONALS.map((professional) => professional.email);
-
-function seedAppointment(date, time, type, professionalEmail) {
-  return { id: crypto.randomUUID(), date, time, type, professionalEmail };
-}
-
-// Demo data for the presentation: last week of December 2026 and January 2027, with all professionals
-function createSeedAppointments() {
-  const [mariana, lucas] = MOCK_PATIENTS.map((patient) => patient.email);
-  return {
-    [DEMO_USER.email]: [seedAppointment("2026-12-29", "10:00", "routine", CAMILA)],
-    [mariana]: [
-      seedAppointment("2026-12-28", "09:00", "routine", CAMILA),
-      seedAppointment("2026-12-30", "14:00", "follow-up", RAFAEL),
-      seedAppointment("2027-01-06", "11:00", "urgent", JULIANA),
-    ],
-    [lucas]: [
-      seedAppointment("2026-12-28", "15:00", "follow-up", CAMILA),
-      seedAppointment("2026-12-29", "08:00", "routine", JULIANA),
-      seedAppointment("2027-01-05", "13:00", "routine", RAFAEL),
-      seedAppointment("2027-01-12", "16:00", "urgent", CAMILA),
-    ],
-  };
-}
-
 // Appointments are stored per patient e-mail: { "ana@exemplo.com": [ ... ] }.
-// Seeded patients missing from the saved data are added, so the professional views always have data.
-function readAll() {
+// Sample patients missing from the saved data are added, so the professional views always have data.
+async function readAll() {
+  const seeds = await fetchJson(SEED_PATH);
   const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "{}");
-  const seeds = createSeedAppointments();
   const missingPatients = Object.keys(seeds).filter((email) => !saved[email]);
   if (missingPatients.length === 0) return saved;
 
@@ -76,34 +49,35 @@ function saveAll(appointmentsByPatient) {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(appointmentsByPatient));
 }
 
-// Only the seeded patients start with appointments; new patients start with none
-function readPatientAppointments(email) {
-  return readAll()[email] ?? [];
-}
-
 // Older saved appointments kept the whole professional object
 function getProfessionalEmail(appointment) {
   return appointment.professionalEmail ?? appointment.professional?.email;
 }
 
 // Names are looked up on every read, so they always match the accounts
-function toAppointment(appointment, patientEmail) {
+function toAppointment(appointment, patientEmail, usersByEmail) {
   const professionalEmail = getProfessionalEmail(appointment);
   return {
     id: appointment.id,
     date: appointment.date,
     time: appointment.time,
     type: appointment.type,
-    patient: { email: patientEmail, name: findMockUser(patientEmail)?.name ?? patientEmail },
+    patient: { email: patientEmail, name: usersByEmail.get(patientEmail)?.name ?? patientEmail },
     professional: professionalEmail
-      ? { email: professionalEmail, name: findMockUser(professionalEmail)?.name ?? "" }
+      ? { email: professionalEmail, name: usersByEmail.get(professionalEmail)?.name ?? "" }
       : null,
   };
 }
 
-function listAll() {
-  return Object.entries(readAll()).flatMap(([patientEmail, appointments]) =>
-    appointments.map((appointment) => toAppointment(appointment, patientEmail))
+async function getUsersByEmail() {
+  const users = await getMockUsers();
+  return new Map(users.map((user) => [user.email, user]));
+}
+
+async function listAll() {
+  const [appointmentsByPatient, usersByEmail] = await Promise.all([readAll(), getUsersByEmail()]);
+  return Object.entries(appointmentsByPatient).flatMap(([patientEmail, appointments]) =>
+    appointments.map((appointment) => toAppointment(appointment, patientEmail, usersByEmail))
   );
 }
 
@@ -120,12 +94,12 @@ function isPastTime(date, time) {
   return Number(time.slice(0, 2)) <= new Date().getHours();
 }
 
-function listDaySlots(email, date, professionalEmail) {
+async function listDaySlots(email, date, professionalEmail) {
   const day = fromDateKey(date);
   const isClosed = isPast(day) || isWeekend(day);
 
   // Busy times: any appointment of this patient, and any appointment with this professional
-  const busyTimes = listAll()
+  const busyTimes = (await listAll())
     .filter(
       (appointment) =>
         appointment.date === date &&
@@ -148,9 +122,12 @@ export const mockCalendarService = {
     await wait(RESPONSE_DELAY_MS);
 
     if (role === "professional") {
-      return listAll().filter((appointment) => appointment.professional?.email === email);
+      return (await listAll()).filter((appointment) => appointment.professional?.email === email);
     }
-    return readPatientAppointments(email).map((appointment) => toAppointment(appointment, email));
+    const [appointmentsByPatient, usersByEmail] = await Promise.all([readAll(), getUsersByEmail()]);
+    return (appointmentsByPatient[email] ?? []).map((appointment) =>
+      toAppointment(appointment, email, usersByEmail)
+    );
   },
 
   async getDaySlots({ email, date, professionalEmail }) {
@@ -165,11 +142,13 @@ export const mockCalendarService = {
       throw new Error("Escolha o tipo de consulta.");
     }
 
-    if (findMockUser(professionalEmail)?.role !== "professional") {
+    const usersByEmail = await getUsersByEmail();
+    if (usersByEmail.get(professionalEmail)?.role !== "professional") {
       throw new Error("Escolha um profissional.");
     }
 
-    const isAvailable = listDaySlots(email, date, professionalEmail).some(
+    const slots = await listDaySlots(email, date, professionalEmail);
+    const isAvailable = slots.some(
       (slot) => slot.time === time && slot.available
     );
     if (!isAvailable) {
@@ -177,16 +156,16 @@ export const mockCalendarService = {
     }
 
     const appointment = { id: crypto.randomUUID(), date, time, type, professionalEmail };
-    const appointmentsByPatient = readAll();
-    appointmentsByPatient[email] = [...readPatientAppointments(email), appointment];
+    const appointmentsByPatient = await readAll();
+    appointmentsByPatient[email] = [...(appointmentsByPatient[email] ?? []), appointment];
     saveAll(appointmentsByPatient);
-    return toAppointment(appointment, email);
+    return toAppointment(appointment, email, usersByEmail);
   },
 
   async cancelAppointment({ email, id }) {
     await wait(RESPONSE_DELAY_MS);
 
-    const appointmentsByPatient = readAll();
+    const appointmentsByPatient = await readAll();
     for (const [patientEmail, appointments] of Object.entries(appointmentsByPatient)) {
       const appointment = appointments.find((item) => item.id === id);
       const canCancel =
