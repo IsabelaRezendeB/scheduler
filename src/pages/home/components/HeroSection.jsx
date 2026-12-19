@@ -15,7 +15,8 @@ export function HeroSection() {
         </p>
 
         <div className="hero__actions">
-          <Button variant="primary" to="/login">
+          {/* Guests are sent to the login page by RequireSession */}
+          <Button variant="primary" to="/calendar">
             Agendar consulta
           </Button>
           {/* No contact page yet: the link leads to the 404 page */}

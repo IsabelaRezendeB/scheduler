@@ -144,7 +144,7 @@ export function CalendarPage() {
     <div className="calendar-page">
       {toast && <Toast key={toast.id} message={toast.text} onClose={closeToast} />}
 
-      <Header brandTo="/calendar">
+      <Header>
         <UserMenu user={user} onLogout={handleLogout} />
       </Header>
 
