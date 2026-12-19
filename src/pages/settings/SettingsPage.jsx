@@ -89,7 +89,7 @@ export function SettingsPage() {
     <div className="settings-page">
       {toast && <Toast key={toast.id} message={toast.text} onClose={closeToast} />}
 
-      <Header>
+      <Header brandTo="/calendar">
         <UserMenu user={user} onLogout={handleLogout} />
       </Header>
 

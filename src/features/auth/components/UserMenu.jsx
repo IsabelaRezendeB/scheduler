@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { LuLogOut, LuSettings, LuUserRound } from "react-icons/lu";
 import { Link } from "react-router";
 import { Tooltip } from "../../../components/ui/tooltip/Tooltip";
-import { getRoleLabel } from "../utils/roles";
+import { RoleBadge } from "./RoleBadge";
 import "./UserMenu.css";
 
 // Icon button in the header that opens a dropdown with the logged user, the settings link and logout
@@ -52,7 +52,7 @@ export function UserMenu({ user, onLogout }) {
               <strong className="user-menu__name" title={user.name}>
                 {user.name}
               </strong>
-              <span className="user-menu__role">{getRoleLabel(user.role)}</span>
+              <RoleBadge role={user.role} />
             </div>
           </div>
 

@@ -5,19 +5,8 @@ import { Button } from "../../../components/ui/button/Button";
 import { Input } from "../../../components/ui/input/Input";
 import { Toast } from "../../../components/ui/toast/Toast";
 import { useAuthService } from "../services/authServiceContext";
-import { getRoleLabel } from "../utils/roles";
+import { RoleBadge } from "./RoleBadge";
 import { saveSessionUser } from "../utils/session";
-
-// Lets a long e-mail wrap before the "@" in the narrow demo cards
-function withEmailBreak(email) {
-  const [name, domain] = email.split("@");
-  return (
-    <>
-      {name}
-      <wbr />@{domain}
-    </>
-  );
-}
 
 export function LoginForm() {
   const authService = useAuthService();
@@ -92,11 +81,9 @@ export function LoginForm() {
             <ul className="demo-accounts__list">
               {demoAccounts.map((account) => (
                 <li key={account.email} className="demo-accounts__item">
-                  <span className="demo-accounts__role">{getRoleLabel(account.role)}</span>
-                  <span className="demo-accounts__name">{account.name}</span>
-                  <code>{withEmailBreak(account.email)}</code>
-                  <span>
-                    Senha: <code>{account.password}</code>
+                  <span className="demo-accounts__header">
+                    <RoleBadge role={account.role} />
+                    <span className="demo-accounts__name">{account.name}</span>
                   </span>
                   <Button variant="outline" size="small" onClick={() => fillAccount(account)}>
                     Usar esta conta

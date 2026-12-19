@@ -1,0 +1,9 @@
+.role-badge {
+  flex: none;
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  color: var(--color-primary);
+  background: var(--color-primary-light);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
