@@ -60,9 +60,12 @@
   box-shadow: 0 0 0 4px rgba(217, 83, 83, 0.15);
 }
 
-.field__toggle {
+.field__toggle-tooltip {
   position: absolute;
   right: 6px;
+}
+
+.field__toggle {
   display: grid;
   width: 36px;
   height: 36px;

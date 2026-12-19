@@ -294,19 +294,6 @@
   font-size: 0.68rem;
 }
 
-.status-check {
-  display: grid;
-  width: 20px;
-  height: 20px;
-  flex: 0 0 auto;
-  place-items: center;
-  border-radius: 50%;
-  color: var(--color-success);
-  background: var(--color-success-light);
-  font-size: 0.75rem;
-}
-
-
 /* ========================================
    BENEFITS ROW
 ======================================== */

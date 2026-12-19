@@ -9,6 +9,7 @@ import {
   startOfMonth,
   toDateKey,
 } from "../utils/dates";
+import { Tooltip } from "../../../components/ui/tooltip/Tooltip";
 import "./MonthCalendar.css";
 
 export function MonthCalendar({ month, selectedDate, appointmentDates, onSelectDate, onChangeMonth }) {
@@ -18,26 +19,30 @@ export function MonthCalendar({ month, selectedDate, appointmentDates, onSelectD
   return (
     <section className="month-calendar panel" aria-label="Calendar">
       <div className="month-calendar__header">
-        <button
-          className="month-calendar__nav"
-          type="button"
-          onClick={() => onChangeMonth(addMonths(month, -1))}
-          disabled={isCurrentMonth}
-          aria-label="Previous month"
-        >
-          <LuChevronLeft aria-hidden="true" />
-        </button>
+        <Tooltip label="Mês anterior">
+          <button
+            className="month-calendar__nav"
+            type="button"
+            onClick={() => onChangeMonth(addMonths(month, -1))}
+            disabled={isCurrentMonth}
+            aria-label="Previous month"
+          >
+            <LuChevronLeft aria-hidden="true" />
+          </button>
+        </Tooltip>
 
         <h2 className="month-calendar__title">{formatMonth(month)}</h2>
 
-        <button
-          className="month-calendar__nav"
-          type="button"
-          onClick={() => onChangeMonth(addMonths(month, 1))}
-          aria-label="Next month"
-        >
-          <LuChevronRight aria-hidden="true" />
-        </button>
+        <Tooltip label="Próximo mês">
+          <button
+            className="month-calendar__nav"
+            type="button"
+            onClick={() => onChangeMonth(addMonths(month, 1))}
+            aria-label="Next month"
+          >
+            <LuChevronRight aria-hidden="true" />
+          </button>
+        </Tooltip>
       </div>
 
       <div className="month-calendar__grid">

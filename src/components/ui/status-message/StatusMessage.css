@@ -1,0 +1,30 @@
+.status-message {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 10px;
+  margin-top: 12px;
+  padding: 12px 0;
+  color: var(--color-text-muted);
+  font-size: 0.88rem;
+  text-align: center;
+}
+
+.status-message__icon {
+  font-size: 1.4rem;
+}
+
+.status-message--loading .status-message__icon {
+  color: var(--color-primary);
+  animation: status-message-spin 0.9s linear infinite;
+}
+
+.status-message--error {
+  color: var(--color-danger);
+}
+
+@keyframes status-message-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

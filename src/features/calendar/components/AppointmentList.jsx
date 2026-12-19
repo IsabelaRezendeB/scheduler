@@ -2,13 +2,22 @@ import { useState } from "react";
 import { LuCalendarCheck } from "react-icons/lu";
 import { Button } from "../../../components/ui/button/Button";
 import { ConfirmDialog } from "../../../components/ui/confirm-dialog/ConfirmDialog";
+import { StatusMessage } from "../../../components/ui/status-message/StatusMessage";
 import { getAppointmentTypeLabel } from "../utils/appointmentTypes";
 import { formatShortDate } from "../utils/dates";
 import { formatProfessionalName } from "../utils/names";
 import "./AppointmentList.css";
 
-// Patients see who will attend them; professionals see who booked
-export function AppointmentList({ appointments, onCancel, showPatient = false, emptyMessage }) {
+// Patients see who will attend them; professionals see who booked.
+// status: "loading" | "error" | "ready"
+export function AppointmentList({
+  appointments,
+  status = "ready",
+  onRetry,
+  onCancel,
+  showPatient = false,
+  emptyMessage,
+}) {
   const [cancelingId, setCancelingId] = useState(null);
   const [appointmentToCancel, setAppointmentToCancel] = useState(null);
 
@@ -31,9 +40,23 @@ export function AppointmentList({ appointments, onCancel, showPatient = false, e
     <section className="my-appointments panel">
       <h2 className="panel__title">Minhas consultas</h2>
 
-      {sortedAppointments.length === 0 ? (
-        <p className="panel__empty my-appointments__empty">{emptyMessage}</p>
-      ) : (
+      {status === "loading" && (
+        <StatusMessage status="loading" className="my-appointments__status">
+          Carregando consultas...
+        </StatusMessage>
+      )}
+
+      {status === "error" && (
+        <StatusMessage status="error" onRetry={onRetry} className="my-appointments__status">
+          Não foi possível carregar as consultas.
+        </StatusMessage>
+      )}
+
+      {status === "ready" && sortedAppointments.length === 0 && (
+        <StatusMessage className="my-appointments__status">{emptyMessage}</StatusMessage>
+      )}
+
+      {status === "ready" && sortedAppointments.length > 0 && (
         <ul className="my-appointments__items">
           {sortedAppointments.map((appointment) => (
             <li

@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { LuCircleAlert, LuCircleCheck, LuX } from "react-icons/lu";
+import { Tooltip } from "../tooltip/Tooltip";
 import "./Toast.css";
 
 const DISPLAY_TIME_MS = 4000;
@@ -28,9 +29,11 @@ export function Toast({ message, variant = "success", onClose }) {
     >
       <Icon className="toast__icon" aria-hidden="true" />
       <span>{message}</span>
-      <button className="toast__close" type="button" onClick={onClose} aria-label="Close">
-        <LuX aria-hidden="true" />
-      </button>
+      <Tooltip label="Fechar">
+        <button className="toast__close" type="button" onClick={onClose} aria-label="Close">
+          <LuX aria-hidden="true" />
+        </button>
+      </Tooltip>
     </div>
   );
 }

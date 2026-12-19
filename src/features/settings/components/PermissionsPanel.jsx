@@ -1,6 +1,7 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { LuChevronDown, LuChevronUp, LuChevronsUpDown } from "react-icons/lu";
 import { Button } from "../../../components/ui/button/Button";
+import { StatusMessage } from "../../../components/ui/status-message/StatusMessage";
 import { ConfirmDialog } from "../../../components/ui/confirm-dialog/ConfirmDialog";
 import { useAuthService } from "../../auth/services/authServiceContext";
 import { ROLE_LABELS, getRoleLabel } from "../../auth/utils/roles";
@@ -37,18 +38,30 @@ function getConfirmMessage(changedUsers, draftRoles) {
 export function PermissionsPanel({ email, onSaved }) {
   const authService = useAuthService();
   const [users, setUsers] = useState(null);
+  const [loadError, setLoadError] = useState("");
   const [draftRoles, setDraftRoles] = useState({});
   const [sort, setSort] = useState({ key: "name", direction: "asc" });
   const [isConfirming, setIsConfirming] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [error, setError] = useState("");
 
+  const requestUsers = useCallback(
+    () =>
+      authService
+        .getUsers({ email })
+        .then(setUsers)
+        .catch((requestError) => setLoadError(requestError.message)),
+    [authService, email]
+  );
+
   useEffect(() => {
-    authService
-      .getUsers({ email })
-      .then(setUsers)
-      .catch((loadError) => setError(loadError.message));
-  }, [authService, email]);
+    requestUsers();
+  }, [requestUsers]);
+
+  function retryLoad() {
+    setLoadError("");
+    requestUsers();
+  }
 
   // Sorted by the saved roles, so a row doesn't jump while its role is being edited
   const sortedUsers = users
@@ -111,7 +124,15 @@ export function PermissionsPanel({ email, onSaved }) {
         </p>
       )}
 
-      {users === null && !error && <p className="panel__empty">Carregando usuários...</p>}
+      {users === null && !loadError && (
+        <StatusMessage status="loading">Carregando usuários...</StatusMessage>
+      )}
+
+      {loadError && (
+        <StatusMessage status="error" onRetry={retryLoad}>
+          {loadError}
+        </StatusMessage>
+      )}
 
       {users && (
         <div className="permissions__table-wrapper">

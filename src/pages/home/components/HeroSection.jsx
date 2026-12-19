@@ -18,7 +18,8 @@ export function HeroSection() {
           <Button variant="primary" to="/login">
             Agendar consulta
           </Button>
-          <Button variant="text" href="#contact" >
+          {/* No contact page yet: the link leads to the 404 page */}
+          <Button variant="text" to="/contact">
             Contate-nos
           </Button>
         </div>

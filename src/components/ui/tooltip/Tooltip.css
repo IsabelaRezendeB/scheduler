@@ -1,0 +1,53 @@
+.tooltip {
+  position: relative;
+  display: inline-flex;
+}
+
+.tooltip__bubble {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  z-index: 150;
+  padding: 5px 9px;
+  border-radius: var(--radius-sm);
+  color: var(--color-surface);
+  background: var(--color-text-heading);
+  box-shadow: var(--shadow-md);
+  font-size: 0.75rem;
+  font-weight: 550;
+  line-height: 1.3;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(-50%);
+  transition:
+    opacity var(--transition-fast),
+    visibility var(--transition-fast);
+}
+
+.tooltip--top .tooltip__bubble {
+  top: auto;
+  bottom: calc(100% + 8px);
+}
+
+.tooltip--end .tooltip__bubble {
+  left: auto;
+  right: 0;
+  transform: none;
+}
+
+.tooltip--start .tooltip__bubble {
+  left: 0;
+  transform: none;
+}
+
+.tooltip:hover .tooltip__bubble,
+.tooltip:has(:focus-visible) .tooltip__bubble {
+  opacity: 1;
+  visibility: visible;
+}
+
+.tooltip:has([aria-expanded="true"]) .tooltip__bubble {
+  display: none;
+}

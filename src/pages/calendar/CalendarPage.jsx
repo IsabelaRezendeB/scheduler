@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { useLocation, useNavigate } from "react-router";
+import { Navigate, useLocation, useNavigate, useParams } from "react-router";
 import { Header } from "../../components/layout/header/Header";
 import { Toast } from "../../components/ui/toast/Toast";
 import { UserMenu } from "../../features/auth/components/UserMenu";
@@ -9,8 +9,22 @@ import { AppointmentList } from "../../features/calendar/components/AppointmentL
 import { BookingPanel } from "../../features/calendar/components/BookingPanel";
 import { MonthCalendar } from "../../features/calendar/components/MonthCalendar";
 import { useCalendarService } from "../../features/calendar/services/calendarServiceContext";
-import { formatShortDate, startOfMonth } from "../../features/calendar/utils/dates";
+import {
+  formatShortDate,
+  fromDateKey,
+  isPast,
+  isWeekend,
+  startOfMonth,
+  toDateKey,
+} from "../../features/calendar/utils/dates";
 import "./CalendarPage.css";
+
+// The selected day comes from the URL (/calendar/2026-12-29), so it can be shared or reloaded
+function isBookableDateKey(dateKey) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(dateKey)) return false;
+  const date = fromDateKey(dateKey);
+  return toDateKey(date) === dateKey && !isPast(date) && !isWeekend(date);
+}
 
 function getEmptyMessage(isProfessional, selectedDate) {
   if (!isProfessional) return "Você não tem consultas agendadas.";
@@ -23,13 +37,19 @@ export function CalendarPage() {
   const calendarService = useCalendarService();
   const navigate = useNavigate();
   const location = useLocation();
+  const { date } = useParams();
+  const isInvalidDate = Boolean(date) && !isBookableDateKey(date);
+  const selectedDate = isInvalidDate ? null : date ?? null;
   const user = getSessionUser();
   const firstName = user.name.split(" ")[0];
   const isProfessional = user.role === "professional";
 
-  const [month, setMonth] = useState(() => startOfMonth(new Date()));
-  const [selectedDate, setSelectedDate] = useState(null);
+  const [month, setMonth] = useState(() =>
+    startOfMonth(selectedDate ? fromDateKey(selectedDate) : new Date())
+  );
+  const [shownDate, setShownDate] = useState(selectedDate);
   const [appointments, setAppointments] = useState([]);
+  const [appointmentsStatus, setAppointmentsStatus] = useState("loading");
   const [professionals, setProfessionals] = useState([]);
   const [toast, setToast] = useState(() =>
     location.state?.loggedIn ? { id: 0, text: `Login realizado. Bem-vindo(a), ${firstName}!` } : null
@@ -42,6 +62,12 @@ export function CalendarPage() {
 
   const closeToast = useCallback(() => setToast(null), []);
 
+  // Back/forward to a day in another month also moves the calendar to that month
+  if (selectedDate !== shownDate) {
+    setShownDate(selectedDate);
+    if (selectedDate) setMonth(startOfMonth(fromDateKey(selectedDate)));
+  }
+
   // One-time navigation state: cleared so a page reload doesn't show the toast again
   useEffect(() => {
     if (location.state) navigate(location.pathname, { replace: true, state: null });
@@ -53,14 +79,31 @@ export function CalendarPage() {
       ? appointments.filter((appointment) => appointment.date === selectedDate)
       : appointments;
 
+  const requestAppointments = useCallback(
+    () =>
+      calendarService.getAppointments({ email: user.email, role: user.role }).then(
+        (list) => {
+          setAppointments(list);
+          setAppointmentsStatus("ready");
+        },
+        () => setAppointmentsStatus("error")
+      ),
+    [calendarService, user.email, user.role]
+  );
+
   useEffect(() => {
-    calendarService.getAppointments({ email: user.email, role: user.role }).then(setAppointments);
-  }, [calendarService, user.email, user.role]);
+    requestAppointments();
+  }, [requestAppointments]);
+
+  function retryAppointments() {
+    setAppointmentsStatus("loading");
+    requestAppointments();
+  }
 
   // Only patients book, so only they need the list of professionals
   useEffect(() => {
     if (isProfessional) return;
-    authService.getProfessionals().then(setProfessionals);
+    authService.getProfessionals().then(setProfessionals, () => setProfessionals([]));
   }, [authService, isProfessional]);
 
   async function handleBook({ time, type, professional }) {
@@ -85,12 +128,16 @@ export function CalendarPage() {
 
   // Clicking the selected day again clears the selection
   function handleSelectDate(date) {
-    setSelectedDate((current) => (current === date ? null : date));
+    navigate(date === selectedDate ? "/calendar" : `/calendar/${date}`);
   }
 
   function handleLogout() {
     clearSession();
     navigate("/");
+  }
+
+  if (isInvalidDate) {
+    return <Navigate to="/calendar" replace />;
   }
 
   return (
@@ -138,6 +185,8 @@ export function CalendarPage() {
 
             <AppointmentList
               appointments={visibleAppointments}
+              status={appointmentsStatus}
+              onRetry={retryAppointments}
               onCancel={handleCancel}
               showPatient={isProfessional}
               emptyMessage={getEmptyMessage(isProfessional, selectedDate)}

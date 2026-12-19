@@ -1,0 +1,64 @@
+{
+  "marcelo.barbosa@exemplo.com": [
+    {
+      "id": "seed-1",
+      "date": "2026-12-29",
+      "time": "10:00",
+      "type": "routine",
+      "professionalEmail": "isabela.silva@sorriclinic.com"
+    }
+  ],
+  "mariana.alves@exemplo.com": [
+    {
+      "id": "seed-2",
+      "date": "2026-12-28",
+      "time": "09:00",
+      "type": "routine",
+      "professionalEmail": "isabela.silva@sorriclinic.com"
+    },
+    {
+      "id": "seed-3",
+      "date": "2026-12-30",
+      "time": "14:00",
+      "type": "follow-up",
+      "professionalEmail": "rafael.mendes@sorriclinic.com"
+    },
+    {
+      "id": "seed-4",
+      "date": "2027-01-06",
+      "time": "11:00",
+      "type": "urgent",
+      "professionalEmail": "juliana.prado@sorriclinic.com"
+    }
+  ],
+  "lucas.ferreira@exemplo.com": [
+    {
+      "id": "seed-5",
+      "date": "2026-12-28",
+      "time": "15:00",
+      "type": "follow-up",
+      "professionalEmail": "isabela.silva@sorriclinic.com"
+    },
+    {
+      "id": "seed-6",
+      "date": "2026-12-29",
+      "time": "08:00",
+      "type": "routine",
+      "professionalEmail": "juliana.prado@sorriclinic.com"
+    },
+    {
+      "id": "seed-7",
+      "date": "2027-01-05",
+      "time": "13:00",
+      "type": "routine",
+      "professionalEmail": "rafael.mendes@sorriclinic.com"
+    },
+    {
+      "id": "seed-8",
+      "date": "2027-01-12",
+      "time": "16:00",
+      "type": "urgent",
+      "professionalEmail": "isabela.silva@sorriclinic.com"
+    }
+  ]
+}

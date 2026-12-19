@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Button } from "../../../components/ui/button/Button";
+import { StatusMessage } from "../../../components/ui/status-message/StatusMessage";
 import { useCalendarService } from "../services/calendarServiceContext";
 import { APPOINTMENT_TYPES, DEFAULT_APPOINTMENT_TYPE } from "../utils/appointmentTypes";
 import { formatLongDate } from "../utils/dates";
@@ -16,6 +17,7 @@ export function BookingPanel({ email, date, professionals, onBook }) {
   const [type, setType] = useState(DEFAULT_APPOINTMENT_TYPE);
   const [professionalEmail, setProfessionalEmail] = useState("");
   const [slots, setSlots] = useState(null);
+  const [slotsError, setSlotsError] = useState("");
   const [time, setTime] = useState("");
   const [isBooking, setIsBooking] = useState(false);
   const [error, setError] = useState("");
@@ -25,8 +27,13 @@ export function BookingPanel({ email, date, professionals, onBook }) {
 
   async function loadSlots() {
     setSlots(null);
+    setSlotsError("");
     setTime("");
-    setSlots(await calendarService.getDaySlots({ email, date, professionalEmail }));
+    try {
+      setSlots(await calendarService.getDaySlots({ email, date, professionalEmail }));
+    } catch (loadError) {
+      setSlotsError(loadError.message);
+    }
   }
 
   function goToProfessional() {
@@ -111,7 +118,15 @@ export function BookingPanel({ email, date, professionals, onBook }) {
           <>
             <p className="booking-panel__label">Horários de {formatProfessionalName(professional.name)}</p>
 
-            {slots === null && <p className="panel__empty">Carregando horários...</p>}
+            {slots === null && !slotsError && (
+              <StatusMessage status="loading">Carregando horários...</StatusMessage>
+            )}
+
+            {slotsError && (
+              <StatusMessage status="error" onRetry={loadSlots}>
+                {slotsError}
+              </StatusMessage>
+            )}
 
             {slots && (
               <div className="booking-panel__slots">
@@ -132,9 +147,9 @@ export function BookingPanel({ email, date, professionals, onBook }) {
             )}
 
             {slots && !hasFreeSlots && (
-              <p className="panel__empty">
+              <StatusMessage>
                 Não há horários livres com este profissional. Volte e escolha outro.
-              </p>
+              </StatusMessage>
             )}
           </>
         )}

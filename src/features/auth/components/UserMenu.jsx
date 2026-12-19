@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { LuLogOut, LuSettings, LuUserRound } from "react-icons/lu";
 import { Link } from "react-router";
+import { Tooltip } from "../../../components/ui/tooltip/Tooltip";
 import { getRoleLabel } from "../utils/roles";
 import "./UserMenu.css";
 
@@ -31,16 +32,18 @@ export function UserMenu({ user, onLogout }) {
 
   return (
     <div className="user-menu" ref={menuRef}>
-      <button
-        className="user-menu__trigger"
-        type="button"
-        onClick={() => setIsOpen((open) => !open)}
-        aria-expanded={isOpen}
-        aria-controls="user-menu-dropdown"
-        aria-label="User menu"
-      >
-        <LuUserRound aria-hidden="true" />
-      </button>
+      <Tooltip label="Menu do usuário" align="end">
+        <button
+          className="user-menu__trigger"
+          type="button"
+          onClick={() => setIsOpen((open) => !open)}
+          aria-expanded={isOpen}
+          aria-controls="user-menu-dropdown"
+          aria-label="User menu"
+        >
+          <LuUserRound aria-hidden="true" />
+        </button>
+      </Tooltip>
 
       {isOpen && (
         <div id="user-menu-dropdown" className="user-menu__dropdown">

@@ -26,9 +26,6 @@
   --color-border-strong: #d1d5db;
 
   /* Appointment colors */
-  --color-event-yellow: #fff0cc;
-  --color-event-yellow-text: #85651f;
-
   --color-event-green: #ddf2eb;
   --color-event-green-text: #286b54;
 
@@ -42,14 +39,8 @@
   --color-success: #29976f;
   --color-success-light: #e1f4ec;
 
-  --color-warning: #d69b36;
-  --color-warning-light: #fff3d9;
-
   --color-danger: #d95353;
   --color-danger-light: #fce8e8;
-
-  --color-info: #6485eb;
-  --color-info-light: #eaf0ff;
 
 
   /* ========================================
@@ -71,7 +62,6 @@
 
   --font-size-xs: 0.75rem;
   --font-size-sm: 0.875rem;
-  --font-size-base: 0.9375rem;
   --font-size-lg: 1.125rem;
   --font-size-xl: 1.25rem;
   --font-size-2xl: 1.5rem;
@@ -80,20 +70,6 @@
   --line-height-base: 1.5;
   --line-height-heading: 1.2;
 
-
-  /* ========================================
-     SPACING
-  ======================================== */
-
-  --spacing-1: 0.25rem;
-  --spacing-2: 0.5rem;
-  --spacing-3: 0.75rem;
-  --spacing-4: 1rem;
-  --spacing-5: 1.25rem;
-  --spacing-6: 1.5rem;
-  --spacing-8: 2rem;
-  --spacing-10: 2.5rem;
-  --spacing-12: 3rem;
 
 
   /* ========================================
@@ -120,11 +96,7 @@
      LAYOUT
   ======================================== */
 
-  --sidebar-width: 220px;
-  --header-height: 64px;
-
   --transition-fast: 150ms ease;
-  --transition-normal: 200ms ease;
 
   /* Default theme */
   color-scheme: light;
@@ -179,9 +151,6 @@
     --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.30);
 
     /* Appointment colors */
-    --color-event-yellow: #493d27;
-    --color-event-yellow-text: #f1d28b;
-
     --color-event-green: #29463b;
     --color-event-green-text: #a4ddc4;
 
@@ -267,12 +236,6 @@ a {
   letter-spacing: -0.03em;
 }
 
-.panel__empty {
-  margin-top: 12px;
-  color: var(--color-text-muted);
-  font-size: 0.88rem;
-}
-
 img,
 svg {
   display: block;
@@ -329,13 +292,9 @@ small {
   font-size: var(--font-size-xs);
 }
 
-code,
-.counter {
+code {
   font-family: var(--font-mono);
   color: var(--color-text-heading);
-}
-
-code {
   display: inline-flex;
   padding: 0.2rem 0.45rem;
   border-radius: var(--radius-sm);
@@ -390,9 +349,6 @@ a:focus-visible {
 
 @media (max-width: 768px) {
   :root {
-    --sidebar-width: 0px;
-    --header-height: 56px;
-
     --font-size-2xl: 1.25rem;
     --font-size-3xl: 1.75rem;
   }
